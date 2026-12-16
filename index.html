@@ -2,945 +2,1526 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Syukuran Pernikahan — Fauzi & Sri Apriani, S.Sos</title>
-
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syukuran Pernikahan Fauzi &amp; Sri</title>
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts (Optimized Weights) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ivory: {
-              50: '#FFFDF9',
-              100: '#FAF6F0',
-              200: '#F1E8D8',
-            },
-            gold: {
-              300: '#DEC692',
-              400: '#C5A869',
-              500: '#9E8347',
-              600: '#856B34',
-              700: '#6A5324',
-            },
-            sage: {
-              500: '#6E7D65',
-              600: '#586650',
-              700: '#424F3B',
-            },
-            charcoal: '#3A332A',
-          },
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            arabic: ['"Amiri"', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Google Fonts: Romantic Script, Editorial Serif, & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Lightweight static cream background (no expensive multi-layer repeating gradients) */
-    body {
-      background-color: #F5EFE4;
-      color: #3A332A;
-      overflow-x: hidden;
+    :root {
+      --bg-paper: #FCF9F2;
+      --bg-sand: #F4DFD0;
+      --sage: #88985D;
+      --sage-dark: #74844C;
+      --rose-terracotta: #B97569;
+      --rose-light: #CF8E82;
+      --ink-charcoal: #4A4540;
+      --ink-muted: #6C655E;
+      --curtain-cream: #F5EBD6;
+    }
+
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Arched Ivory Invitation Card - Crisp border & lightweight single shadow */
-    .arch-card {
-      position: relative;
-      background: linear-gradient(180deg, #FFFDF9 0%, #FAF6F0 50%, #FFFDF9 100%);
-      box-shadow: 0 12px 32px -8px rgba(85, 66, 33, 0.14);
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* Champagne Gold Text */
-    .gold-title {
-      color: #9E8347;
-      background: linear-gradient(135deg, #856B34 0%, #C5A869 50%, #856B34 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    body {
+      margin: 0;
+      background-color: #EFEAE1;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(136, 152, 93, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(185, 117, 105, 0.09) 0%, transparent 45%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink-charcoal);
+      overflow-x: hidden;
     }
 
-    /* GPU-Only Floating Petals (uses translate3d only, zero filter/blur) */
-    @keyframes floatPetalGPU {
-      0% {
-        transform: translate3d(0, -30px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.72;
-      }
-      88% {
-        opacity: 0.65;
-      }
-      100% {
-        transform: translate3d(18px, 102vh, 0) rotate(260deg);
-        opacity: 0;
-      }
+    /* Subtle watercolor paper grain texture on unified #FCF9F2 ivory */
+    .paper-canvas {
+      background-color: var(--bg-paper);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.022'/%3E%3C/svg%3E");
     }
 
-    .petal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 20;
-      will-change: transform, opacity;
-      animation: floatPetalGPU linear infinite;
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Pause animations automatically when user prefers reduced motion or tab is hidden */
-    .paused-anim .petal,
-    @media (prefers-reduced-motion: reduce) {
-      .petal {
-        animation-play-state: paused !important;
-      }
+    .font-script-main {
+      font-family: 'Caveat', cursive;
     }
 
-    /* Hardware-accelerated scroll reveal */
+    .font-script-romance {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .text-sage {
+      color: var(--sage);
+    }
+
+    .text-rose {
+      color: var(--rose-terracotta);
+    }
+
+    .bg-sage {
+      background-color: var(--sage);
+    }
+
+    .bg-sand {
+      background-color: var(--bg-sand);
+    }
+
+    /* Seamless vertical feather mask for draped curtains in The Details */
+    .curtain-seamless-mask {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 10%, #000 22%, #000 78%, rgba(0,0,0,0.5) 91%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 10%, #000 22%, #000 78%, rgba(0,0,0,0.5) 91%, transparent 100%);
+    }
+
+    /* Animations */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(0.8deg) translateY(2px); }
+    }
+
+    @keyframes gentleSwayReverse {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-0.8deg) translateY(2px); }
+    }
+
+    @keyframes floatBird {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(3px, -3px); }
+    }
+
+    .curtain-left-anim {
+      transform-origin: top left;
+      animation: gentleSway 7s ease-in-out infinite;
+    }
+
+    .curtain-right-anim {
+      transform-origin: top right;
+      animation: gentleSwayReverse 7s ease-in-out infinite;
+    }
+
+    .bird-anim {
+      animation: floatBird 4s ease-in-out infinite;
+    }
+
+    /* Scroll reveal states */
     .reveal {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .reveal.visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translateY(0);
     }
 
-    /* Cover curtain GPU transition */
-    #cover-screen {
-      will-change: transform, opacity;
-      transition: transform 0.75s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.65s ease;
-    }
-    #cover-screen.opened {
-      transform: translate3d(0, -100%, 0);
-      opacity: 0;
-      pointer-events: none;
-    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
 
-    /* Clean scrollbar for wishes */
-    .wishes-scroll::-webkit-scrollbar {
-      width: 4px;
+    /* Custom scrollbar inside mobile container */
+    ::-webkit-scrollbar {
+      width: 5px;
     }
-    .wishes-scroll::-webkit-scrollbar-thumb {
-      background: rgba(158, 131, 71, 0.35);
-      border-radius: 9999px;
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BFA9;
+      border-radius: 999px;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold-300/40 selection:text-charcoal">
+<body class="min-h-screen flex justify-center items-start">
 
-  <!-- =====================================================================
-       BACKGROUND MUSIC (HTML5 AUDIO)
-       Cara ganti lagu: Ganti "music.mp3" di bawah dengan nama file MP3 Anda
-       (letakkan file MP3 di folder yang sama dengan index.html) atau link MP3.
-  ====================================================================== -->
-  <audio id="bgMusic" loop preload="none">
-    <source src="music.mpeg" type="audio/mpeg" />
-  </audio>
+  <!-- =========================================================================
+       ELEMEN AUDIO LATAR (<audio>)
+       Letakkan file MP3 Anda di folder yang sama dengan index.html lalu ubah
+       nama file di src="lagu-pernikahan.mp3" atau atur di MUSIC_CONFIG di bawah.
+       ========================================================================= -->
+  <audio id="bgMusic" src="music.mpeg" loop preload="auto"></audio>
 
-  <!-- Lightweight Floating White Petals (Only 6 GPU-accelerated elements) -->
-  <div id="petals-container" aria-hidden="true"></div>
+  <!-- Main Mobile Invitation Container -->
+  <main id="invitation-container" class="paper-canvas relative w-full max-w-[460px] min-h-screen shadow-[0_20px_60px_rgba(74,69,64,0.14)] overflow-hidden">
 
-  <!-- Lightweight Toast Notification (No backdrop-blur for smooth mobile FPS) -->
-  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
-    <div class="bg-charcoal text-ivory-50 px-4 py-2.5 rounded-full shadow-lg border border-gold-400/60 flex items-center gap-2 text-xs sm:text-sm font-medium">
-      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
-      <span id="toast-message">Notifikasi</span>
-    </div>
-  </div>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="relative w-full pt-14 pb-0 overflow-hidden flex flex-col items-center">
+      
+      <!-- Top Draped Sheer Curtains SVG Overlay -->
+      <div class="pointer-events-none absolute top-0 left-0 w-full h-[540px] z-20 flex justify-between">
+        <!-- Left Curtain -->
+        <svg class="w-[46%] h-full curtain-left-anim" viewBox="0 0 210 540" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="curtainGradL" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#EFE0C2" stop-opacity="0.96"/>
+              <stop offset="35%" stop-color="#F7EDD9" stop-opacity="0.94"/>
+              <stop offset="65%" stop-color="#EAD8B5" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#FAF3E4" stop-opacity="0.92"/>
+            </linearGradient>
+            <linearGradient id="curtainFoldL" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#DEC69B" stop-opacity="0.45"/>
+              <stop offset="50%" stop-color="#FFFDF8" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#D8BE90" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <!-- Upper Draped Body -->
+          <path d="M0 0 H195 C175 75, 130 165, 34 225 L34 232 C62 325, 76 425, 92 522 C65 532, 22 534, 0 526 Z" fill="url(#curtainGradL)"/>
+          <!-- Watercolor Pleats / Folds -->
+          <path d="M22 0 C26 95, 22 175, 26 226 C35 320, 38 425, 42 528" stroke="url(#curtainFoldL)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M56 0 C54 90, 40 168, 29 226 C44 322, 54 425, 62 526" stroke="#DFC89E" stroke-opacity="0.45" stroke-width="3.5"/>
+          <path d="M96 0 C85 88, 58 165, 31 227 C52 325, 66 422, 78 524" stroke="#FFFDF8" stroke-opacity="0.6" stroke-width="3"/>
+          <path d="M138 0 C118 82, 76 160, 32 228" stroke="#D9BE8F" stroke-opacity="0.4" stroke-width="3"/>
+          <path d="M172 0 C145 75, 95 155, 33 229" stroke="#E5CEA4" stroke-opacity="0.45" stroke-width="2.5"/>
+          <!-- Tie-back Ribbon -->
+          <path d="M0 222 Q18 232 36 225" stroke="#9B7E74" stroke-width="3" stroke-linecap="round"/>
+        </svg>
 
-  <!-- Floating Music Button (Opaque background instead of backdrop-blur) -->
-  <div id="floating-controls" class="fixed bottom-5 right-5 z-40 opacity-0 pointer-events-none transition-opacity duration-500">
-    <button
-      id="music-toggle-btn"
-      type="button"
-      aria-label="Putar atau Jeda Musik"
-      class="w-12 h-12 rounded-full bg-ivory-50 border border-gold-400 shadow-md flex items-center justify-center text-gold-600 active:scale-95 transition-transform"
-      title="Musik Latar"
-    >
-      <svg id="icon-music-on" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="18" cy="16" r="3"/>
-      </svg>
-      <svg id="icon-music-off" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="6" cy="18" r="3"/>
-        <circle cx="18" cy="16" r="3"/>
-        <line x1="3" y1="3" x2="21" y2="21" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- =====================================================================
-       1. OPENING COVER SCREEN
-  ====================================================================== -->
-  <section id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#F4EDE0]">
-    <!-- Top-Left Lightweight Botanical SVG -->
-    <svg viewBox="0 0 200 200" fill="none" class="absolute top-0 left-0 w-36 sm:w-52 pointer-events-none" aria-hidden="true">
-      <path d="M8 115 C30 96, 60 92, 82 106 C60 120, 30 124, 8 115 Z" fill="#6E7D65" opacity="0.88"/>
-      <path d="M32 152 C42 126, 64 108, 86 114 C76 136, 54 152, 32 152 Z" fill="#586650" opacity="0.85"/>
-      <path d="M112 12 C98 36, 100 64, 114 82 C126 62, 128 32, 112 12 Z" fill="#6E7D65" opacity="0.88"/>
-      <g transform="translate(62, 58)">
-        <circle cx="0" cy="0" r="30" fill="#F2ECE0"/>
-        <path d="M-24 -8 C-27 -26, -6 -32, 0 -19 C6 -32, 27 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -21 26, -19 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1"/>
-        <circle cx="0" cy="0" r="6" fill="#DEC692"/>
-      </g>
-      <g transform="translate(24, 92) scale(0.7)">
-        <circle cx="0" cy="0" r="28" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1.2"/>
-        <circle cx="0" cy="0" r="5" fill="#C5A869"/>
-      </g>
-      <circle cx="92" cy="82" r="2.8" fill="#C5A869"/>
-    </svg>
-
-    <!-- Bottom-Right Lightweight Botanical SVG -->
-    <svg viewBox="0 0 200 200" fill="none" class="absolute bottom-0 right-0 w-36 sm:w-52 pointer-events-none rotate-180" aria-hidden="true">
-      <path d="M8 115 C30 96, 60 92, 82 106 C60 120, 30 124, 8 115 Z" fill="#6E7D65" opacity="0.88"/>
-      <path d="M32 152 C42 126, 64 108, 86 114 C76 136, 54 152, 32 152 Z" fill="#586650" opacity="0.85"/>
-      <path d="M112 12 C98 36, 100 64, 114 82 C126 62, 128 32, 112 12 Z" fill="#6E7D65" opacity="0.88"/>
-      <g transform="translate(62, 58)">
-        <circle cx="0" cy="0" r="30" fill="#F2ECE0"/>
-        <path d="M-24 -8 C-27 -26, -6 -32, 0 -19 C6 -32, 27 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -21 26, -19 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1"/>
-        <circle cx="0" cy="0" r="6" fill="#DEC692"/>
-      </g>
-    </svg>
-
-    <!-- Cover Center Arch Frame -->
-    <div class="relative z-10 w-full max-w-md mx-auto">
-      <div class="arch-card rounded-t-[155px] sm:rounded-t-[185px] rounded-b-3xl px-6 py-9 sm:px-10 sm:py-11 text-center border-2 border-gold-400/75">
-        <div class="absolute inset-2.5 rounded-t-[146px] sm:rounded-t-[176px] rounded-b-2xl border border-gold-400/40 pointer-events-none"></div>
-
-        <!-- Apex Diamond -->
-        <div class="flex justify-center mb-3">
-          <div class="w-2.5 h-2.5 rotate-45 bg-gold-500"></div>
-        </div>
-
-        <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-1">
-          Undangan Syukuran
-        </p>
-
-        <h1 class="font-script text-4xl sm:text-5xl gold-title py-1 leading-tight">
-          Pernikahan
-        </h1>
-
-        <!-- Couple Names -->
-        <div class="my-5">
-          <p class="font-serif italic text-3xl sm:text-4xl font-semibold text-sage-700">
-            Fauzi
-          </p>
-          <div class="flex items-center justify-center gap-3 my-1">
-            <span class="h-px w-10 bg-gold-400/60"></span>
-            <span class="font-serif italic text-lg text-gold-600">dan</span>
-            <span class="h-px w-10 bg-gold-400/60"></span>
-          </div>
-          <p class="font-serif italic text-3xl sm:text-4xl font-semibold text-sage-700">
-            Sri Apriani, S.Sos
-          </p>
-        </div>
-
-        <!-- Date Pill -->
-        <div class="inline-block px-4 py-1.5 rounded-full bg-ivory-100 border border-gold-400/60 text-xs font-semibold tracking-widest text-gold-700 uppercase mb-5">
-          Sabtu, 26 Desember 2026
-        </div>
-
-        <!-- Guest Name Box -->
-        <div class="bg-ivory-50 border border-gold-400/50 rounded-2xl p-3.5 mb-5">
-          <p class="text-[11px] text-charcoal/70 uppercase tracking-widest mb-1">
-            Kepada Yth. Bapak/Ibu/Saudara/i:
-          </p>
-          <p id="cover-guest-name" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
-            Bapak/Ibu/Saudara/i
-          </p>
-        </div>
-
-        <!-- Open Invitation Button -->
-        <button
-          id="open-invitation-btn"
-          type="button"
-          class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold-500 text-white font-medium text-sm tracking-wider shadow-md active:scale-95 transition-transform cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Buka Undangan</span>
-        </button>
+        <!-- Right Curtain -->
+        <svg class="w-[46%] h-full curtain-right-anim" viewBox="0 0 210 540" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="curtainGradR" x1="1" y1="0" x2="0" y2="0.4">
+              <stop offset="0%" stop-color="#EFE0C2" stop-opacity="0.96"/>
+              <stop offset="35%" stop-color="#F7EDD9" stop-opacity="0.94"/>
+              <stop offset="65%" stop-color="#EAD8B5" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#FAF3E4" stop-opacity="0.92"/>
+            </linearGradient>
+          </defs>
+          <path d="M210 0 H15 C35 75, 80 165, 176 225 L176 232 C148 325, 134 425, 118 522 C145 532, 188 534, 210 526 Z" fill="url(#curtainGradR)"/>
+          <path d="M188 0 C184 95, 188 175, 184 226 C175 320, 172 425, 168 528" stroke="#DFC89E" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+          <path d="M154 0 C156 90, 170 168, 181 226 C166 322, 156 425, 148 526" stroke="#DFC89E" stroke-opacity="0.45" stroke-width="3.5"/>
+          <path d="M114 0 C125 88, 152 165, 179 227 C158 325, 144 422, 132 524" stroke="#FFFDF8" stroke-opacity="0.6" stroke-width="3"/>
+          <path d="M72 0 C92 82, 134 160, 178 228" stroke="#D9BE8F" stroke-opacity="0.4" stroke-width="3"/>
+          <path d="M38 0 C65 75, 115 155, 177 229" stroke="#E5CEA4" stroke-opacity="0.45" stroke-width="2.5"/>
+          <!-- Tie-back Ribbon -->
+          <path d="M210 222 Q192 232 174 225" stroke="#9B7E74" stroke-width="3" stroke-linecap="round"/>
+        </svg>
       </div>
-    </div>
-  </section>
 
-  <!-- =====================================================================
-       2. MAIN INVITATION CONTENT
-  ====================================================================== -->
-  <main id="main-invitation" class="relative z-10 min-h-screen py-5 px-3 sm:py-10 sm:px-6 flex justify-center">
-    <div class="w-full max-w-[580px] relative">
+      <!-- Side Floral Arrangements (Left & Right Tie-backs) -->
+      <div class="pointer-events-none absolute top-[175px] left-0 z-30 w-24">
+        <div id="hero-floral-left"></div>
+      </div>
+      <div class="pointer-events-none absolute top-[175px] right-0 z-30 w-24 scale-x-[-1]">
+        <div id="hero-floral-right"></div>
+      </div>
 
-      <!-- Top-Left Lightweight Corner Botanical -->
-      <svg viewBox="0 0 200 200" fill="none" class="absolute -top-3 -left-3 sm:-top-5 sm:-left-6 w-36 sm:w-48 z-20 pointer-events-none" aria-hidden="true">
-        <path d="M8 118 C30 98, 62 94, 84 108 C62 122, 30 126, 8 118 Z" fill="#6E7D65"/>
-        <path d="M34 156 C44 130, 66 112, 88 118 C78 140, 56 156, 34 156 Z" fill="#586650"/>
-        <path d="M114 14 C100 38, 102 66, 116 84 C128 64, 130 34, 114 14 Z" fill="#6E7D65"/>
-        <path d="M154 34 C132 46, 118 66, 122 86 C140 80, 156 60, 154 34 Z" fill="#84947A"/>
-        <g transform="translate(64, 60)">
-          <circle cx="0" cy="0" r="32" fill="#F2ECE0"/>
-          <path d="M-25 -8 C-28 -27, -6 -33, 0 -20 C6 -33, 28 -27, 25 -8 C35 2, 23 25, 6 21 C0 33, -22 27, -20 10 C-33 6, -31 -10, -25 -8 Z" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1"/>
-          <circle cx="0" cy="0" r="6.5" fill="#DEC692"/>
-        </g>
-        <g transform="translate(24, 96) scale(0.72)">
-          <circle cx="0" cy="0" r="28" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1.2"/>
-          <circle cx="0" cy="0" r="5" fill="#C5A869"/>
-        </g>
-        <circle cx="94" cy="84" r="3" fill="#C5A869"/>
-      </svg>
+      <!-- Hero Title Text -->
+      <div class="relative z-30 text-center mt-2 px-6 reveal">
+        <p class="font-serif-title text-[21px] tracking-wide text-[#5C554E] font-semibold">
+          Syukuran Pernikahan
+        </p>
+        <h1 id="display-couple-names" class="font-script-main text-[48px] leading-[1.05] text-rose font-bold mt-1 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+          Fauzi &amp; Sri
+        </h1>
+      </div>
 
-      <!-- Arched Invitation Card -->
-      <article class="arch-card rounded-t-[170px] sm:rounded-t-[225px] rounded-b-[28px] px-5 pt-14 pb-12 sm:px-11 sm:pt-18 sm:pb-14 border-[1.5px] border-gold-400/75 overflow-hidden">
+      <!-- Scenic Watercolor Mountain + Illustrated Couple -->
+      <div class="relative z-10 w-full mt-4 flex flex-col items-center reveal reveal-delay-1">
+        <svg class="w-full h-auto block" viewBox="0 0 460 395" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mountainMain" x1="230" y1="55" x2="230" y2="275" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6F8C46"/>
+              <stop offset="55%" stop-color="#86A158"/>
+              <stop offset="100%" stop-color="#9EB76E"/>
+            </linearGradient>
+            <linearGradient id="mountainBack" x1="150" y1="95" x2="150" y2="260" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8CA463"/>
+              <stop offset="100%" stop-color="#ACC084"/>
+            </linearGradient>
+            <linearGradient id="meadowGrad" x1="230" y1="220" x2="230" y2="385" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A8BE78"/>
+              <stop offset="55%" stop-color="#C9D7A5"/>
+              <stop offset="85%" stop-color="#EFEFD9" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#FCF9F2" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="heroBottomFeather" x1="230" y1="325" x2="230" y2="395" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FCF9F2" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#FCF9F2" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
 
-        <!-- Inner Gold Hairline Border -->
-        <div class="absolute inset-2.5 sm:inset-3.5 rounded-t-[161px] sm:rounded-t-[214px] rounded-b-[22px] border border-gold-400/45 pointer-events-none"></div>
+          <!-- Flying Birds -->
+          <g class="bird-anim" stroke="#7D5A4F" stroke-width="1.6" stroke-linecap="round" fill="none">
+            <path d="M180 68 Q185 62 190 67 Q195 62 200 68"/>
+            <path d="M158 92 Q162 87 166 91 Q170 87 174 92"/>
+            <path d="M275 84 Q280 78 285 83 Q290 78 295 84"/>
+          </g>
 
-        <!-- Top Apex Diamond -->
-        <div class="flex justify-center mb-2">
-          <div class="w-3 h-3 rotate-45 bg-gold-500"></div>
+          <!-- Soft Background Hills -->
+          <path d="M25 245 Q95 140 165 185 Q215 215 270 190 Q355 150 435 245 Z" fill="url(#mountainBack)" opacity="0.85"/>
+          
+          <!-- Central Twin-Peak Lush Green Mountain -->
+          <path d="M40 255 C95 190, 145 130, 185 112 C202 104, 212 115, 226 105 C244 92, 256 64, 272 64 C290 64, 330 155, 415 255 Z" fill="url(#mountainMain)"/>
+          <!-- Mountain Ridge Shading -->
+          <path d="M272 64 C276 110, 265 160, 252 225 L360 235 C322 165, 290 95, 272 64 Z" fill="#637E3C" opacity="0.32"/>
+          <path d="M185 112 C192 145, 185 185, 175 225 L235 225 C225 170, 210 130, 185 112 Z" fill="#5D7737" opacity="0.24"/>
+
+          <!-- Distant Treeline Silhouette -->
+          <path d="M35 245 Q60 222 85 240 Q110 220 135 238 Q165 218 195 238 Q230 220 265 238 Q305 218 340 238 Q375 220 415 245 Z" fill="#77914C" opacity="0.7"/>
+
+          <!-- Rolling Meadow / Rice Terrace Foreground (Full Width Feather) -->
+          <path d="M0 250 Q140 228 235 242 Q335 255 460 238 L460 390 L0 390 Z" fill="url(#meadowGrad)"/>
+          <!-- Subtle Terrace Curves -->
+          <path d="M55 272 Q170 258 295 272" stroke="#8FA85E" stroke-width="1.5" stroke-opacity="0.45" fill="none"/>
+          <path d="M45 298 Q210 282 395 298" stroke="#96AE66" stroke-width="1.5" stroke-opacity="0.4" fill="none"/>
+
+          <!-- Soft Ground Shadow under Couple -->
+          <ellipse cx="228" cy="355" rx="88" ry="10" fill="#8C996E" opacity="0.22"/>
+
+          <!-- ==================== ILLUSTRATED GROOM & BRIDE ==================== -->
+          <g transform="translate(132, 95)">
+            <!-- GROOM (FAUZI) -->
+            <g id="groom-figure">
+              <!-- Trousers -->
+              <rect x="26" y="176" width="21" height="72" rx="4" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1"/>
+              <rect x="52" y="176" width="21" height="72" rx="4" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1"/>
+              <!-- Brown Shoes -->
+              <path d="M21 247 C21 242, 34 241, 46 244 L47 253 C35 255, 21 254, 21 247 Z" fill="#5A3928"/>
+              <path d="M52 244 C64 241, 77 242, 77 247 C77 254, 63 255, 51 253 Z" fill="#5A3928"/>
+
+              <!-- White Baju Melayu Tunic -->
+              <path d="M20 96 C20 84, 34 80, 49 80 C64 80, 78 84, 78 96 L82 178 L17 178 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1.2"/>
+              <!-- Teluk Belanga Neckline & Buttons -->
+              <path d="M41 81 Q49 89 57 81" stroke="#D5CEC0" stroke-width="1.5" fill="none"/>
+              <line x1="49" y1="86" x2="49" y2="112" stroke="#D5CEC0" stroke-width="1.2"/>
+              <circle cx="49" cy="92" r="1.4" fill="#B8AFA0"/>
+              <circle cx="49" cy="100" r="1.4" fill="#B8AFA0"/>
+              <circle cx="49" cy="108" r="1.4" fill="#B8AFA0"/>
+
+              <!-- Songket Samping Sarong -->
+              <rect x="19" y="138" width="61" height="44" rx="2" fill="#F3EFE6" stroke="#DFD8CA" stroke-width="1"/>
+              <!-- Delicate Woven Songket Pattern -->
+              <g stroke="#C7BFA9" stroke-width="1" opacity="0.75">
+                <line x1="21" y1="145" x2="78" y2="145" stroke-dasharray="3 2"/>
+                <line x1="21" y1="174" x2="78" y2="174" stroke-dasharray="3 2"/>
+                <path d="M26 159 L31 154 L36 159 L31 164 Z M44 159 L49 154 L54 159 L49 164 Z M62 159 L67 154 L72 159 L67 164 Z" fill="none"/>
+              </g>
+
+              <!-- Groom Left Arm -->
+              <path d="M20 94 C11 114, 10 142, 13 166 L23 166 C23 144, 24 120, 26 104 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1"/>
+              <circle cx="18" cy="170" r="5" fill="#F3CBB4"/>
+
+              <!-- Groom Right Arm (linked with Bride) -->
+              <path d="M77 95 C85 114, 88 138, 86 156 L76 156 C76 138, 74 118, 72 104 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1"/>
+
+              <!-- Neck & Head -->
+              <rect x="43" y="68" width="12" height="14" rx="5" fill="#EBBF9F"/>
+              <path d="M33 43 C33 28, 65 28, 65 43 C65 61, 58 72, 49 72 C40 72, 33 61, 33 43 Z" fill="#F5CBB0"/>
+              <!-- Ears -->
+              <circle cx="32" cy="49" r="3.5" fill="#EBBF9F"/>
+              <circle cx="66" cy="49" r="3.5" fill="#EBBF9F"/>
+              <!-- Hair Sideburns -->
+              <path d="M33 40 C33 34, 37 32, 37 44 L34 46 Z" fill="#2A2320"/>
+              <path d="M65 40 C65 34, 61 32, 61 44 L64 46 Z" fill="#2A2320"/>
+              <!-- Black Peci / Songkok Cap -->
+              <path d="M31 37 C31 21, 67 21, 67 37 L66 40 C54 38, 44 38, 32 40 Z" fill="#24201E"/>
+              <path d="M32 37 Q49 34 66 37" stroke="#3D3734" stroke-width="1" fill="none"/>
+              <!-- Gentle Eyes, Brows & Smile -->
+              <path d="M38 43 Q42 41 45 43" stroke="#3A2E28" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <path d="M53 43 Q56 41 60 43" stroke="#3A2E28" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <circle cx="42" cy="48" r="1.8" fill="#2C221E"/>
+              <circle cx="56" cy="48" r="1.8" fill="#2C221E"/>
+              <path d="M45 58 Q49 62 53 58" stroke="#B67665" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- BRIDE (SRI) -->
+            <g id="bride-figure" transform="translate(86, 12)">
+              <!-- Long White Lace Kebaya Skirt -->
+              <path d="M22 145 L66 145 L71 236 L17 236 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+              <!-- Delicate Lace Motif on Skirt -->
+              <g stroke="#D2C9B8" stroke-width="0.9" fill="none" opacity="0.8">
+                <path d="M24 162 Q44 170 64 162 M23 182 Q44 190 65 182 M22 202 Q44 210 66 202"/>
+                <circle cx="34" cy="172" r="2.2"/>
+                <circle cx="44" cy="174" r="2.2"/>
+                <circle cx="54" cy="172" r="2.2"/>
+                <circle cx="33" cy="192" r="2.2"/>
+                <circle cx="44" cy="194" r="2.2"/>
+                <circle cx="55" cy="192" r="2.2"/>
+              </g>
+              <!-- White Bridal Heels peeking -->
+              <path d="M26 236 L38 236 L36 242 L24 242 Z" fill="#EFECE6"/>
+              <path d="M50 236 L62 236 L64 242 L52 242 Z" fill="#EFECE6"/>
+
+              <!-- Kebaya Bodice -->
+              <path d="M23 84 C23 76, 33 73, 44 73 C55 73, 65 76, 65 84 L68 148 L20 148 Z" fill="#FDFBF7" stroke="#E5DFD3" stroke-width="1"/>
+
+              <!-- Bridal Veil & Hijab (Flowing White Drape) -->
+              <path d="M16 54 C14 26, 74 26, 72 54 C76 84, 80 116, 74 134 C58 140, 30 140, 14 134 C8 116, 12 84, 16 54 Z" fill="#FAF8F4" stroke="#E2DCD0" stroke-width="1.1"/>
+              <!-- Inner Hijab Frame -->
+              <path d="M27 48 C27 32, 61 32, 61 48 C61 65, 54 74, 44 74 C34 74, 27 65, 27 48 Z" fill="#F6D1BA"/>
+              <!-- Hijab Fold Lines -->
+              <path d="M26 64 Q44 82 62 64" stroke="#DFD8CA" stroke-width="1.2" fill="none"/>
+              <path d="M22 76 Q44 96 66 76" stroke="#E5DFD3" stroke-width="1.1" fill="none"/>
+
+              <!-- Bride Facial Features -->
+              <path d="M34 46 Q37 44 40 46" stroke="#4A3A33" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              <path d="M48 46 Q51 44 54 46" stroke="#4A3A33" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+              <circle cx="37" cy="50" r="1.7" fill="#2C221E"/>
+              <circle cx="51" cy="50" r="1.7" fill="#2C221E"/>
+              <!-- Soft Rosy Cheeks & Smile -->
+              <circle cx="34" cy="55" r="2.8" fill="#E89D8E" opacity="0.45"/>
+              <circle cx="54" cy="55" r="2.8" fill="#E89D8E" opacity="0.45"/>
+              <path d="M40 59 Q44 63 48 59" stroke="#C47868" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Bride Arms holding Bouquet & Linking with Groom -->
+              <path d="M22 86 C10 104, 4 124, 1 136 L11 138 C14 126, 20 110, 25 96 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+              <path d="M65 86 C73 104, 72 122, 56 128 L52 120 C62 115, 62 104, 60 95 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+
+              <!-- Bridal Hand Bouquet -->
+              <g transform="translate(34, 108)">
+                <path d="M6 12 L2 24 M10 12 L10 25 M14 12 L18 24" stroke="#6B7E47" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="4" cy="8" rx="5" ry="3" transform="rotate(-30 4 8)" fill="#7A8F53"/>
+                <ellipse cx="17" cy="9" rx="5" ry="3" transform="rotate(30 17 9)" fill="#6C8147"/>
+                <circle cx="7" cy="7" r="4.5" fill="#7B2D3B"/>
+                <circle cx="14" cy="8" r="4" fill="#E8B4A8"/>
+                <circle cx="10" cy="4" r="3.8" fill="#F6E6DF"/>
+                <circle cx="11" cy="11" r="3.5" fill="#9E4752"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Seamless Bottom Fade into #FCF9F2 -->
+          <rect x="0" y="325" width="460" height="70" fill="url(#heroBottomFeather)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 2. AUDIO PLAYER & QURANIC VERSE ==================== -->
+    <section class="relative px-7 pt-2 pb-6 flex flex-col items-center">
+      
+      <!-- Sage Green Audio Player Card -->
+      <div class="w-full max-w-[345px] bg-sage rounded-2xl p-3.5 shadow-[0_10px_25px_rgba(136,152,93,0.28)] text-white flex flex-col gap-2.5 reveal">
+        <div class="flex items-center gap-3.5">
+          <!-- Couple Thumbnail Box -->
+          <div class="w-16 h-16 rounded-xl bg-[#FAF8F4] flex-shrink-0 overflow-hidden border border-white/40 flex items-end justify-center relative shadow-inner">
+            <!-- Miniature SVG Portrait -->
+            <svg class="w-14 h-14" viewBox="0 0 80 80" fill="none">
+              <!-- Groom mini -->
+              <rect x="14" y="45" width="22" height="35" rx="6" fill="#F2EFE8" stroke="#DDD6C7"/>
+              <circle cx="25" cy="30" r="9" fill="#F5CBB0"/>
+              <path d="M16 25 C16 17, 34 17, 34 25 Z" fill="#24201E"/>
+              <circle cx="22" cy="30" r="1.1" fill="#2C221E"/>
+              <circle cx="28" cy="30" r="1.1" fill="#2C221E"/>
+              <!-- Bride mini -->
+              <path d="M40 34 C40 19, 68 19, 68 34 L70 80 L38 80 Z" fill="#FAF8F4" stroke="#DDD6C7"/>
+              <circle cx="54" cy="32" r="8.5" fill="#F6D1BA"/>
+              <circle cx="51" cy="32" r="1.1" fill="#2C221E"/>
+              <circle cx="57" cy="32" r="1.1" fill="#2C221E"/>
+              <circle cx="54" cy="54" r="4" fill="#8C3A46"/>
+              <circle cx="58" cy="55" r="3" fill="#E8B4A8"/>
+            </svg>
+          </div>
+
+          <!-- Progress Bar & Controls -->
+          <div class="flex-1 flex flex-col justify-center min-w-0">
+            <div class="flex items-center justify-between text-[10px] font-medium text-white/90 mb-1">
+              <span id="audio-current-time">00:00</span>
+              <span id="audio-song-label" class="truncate max-w-[140px] text-white font-semibold">Melodi Syukuran</span>
+              <span id="audio-duration">04:10</span>
+            </div>
+            <p id="audio-artist-label" class="text-[9.5px] text-white/80 text-center truncate mb-1.5">
+              Fauzi &amp; Sri Apriani
+            </p>
+
+            <!-- Progress Track -->
+            <div id="audio-progress-track" class="w-full h-1.5 bg-white/30 rounded-full cursor-pointer overflow-hidden relative">
+              <div id="audio-progress-fill" class="h-full bg-white rounded-full transition-all duration-200" style="width: 0%;"></div>
+            </div>
+
+            <!-- Transport Controls -->
+            <div class="flex items-center justify-center gap-5 mt-2">
+              <button id="btn-prev-track" type="button" aria-label="Restart Track" class="p-1 text-white/85 hover:text-white active:scale-90 transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+
+              <button id="btn-play-pause" type="button" aria-label="Play or Pause Wedding Music" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/35 flex items-center justify-center text-white active:scale-95 transition">
+                <!-- Play Icon -->
+                <svg id="icon-play" class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <!-- Pause Icon (hidden by default) -->
+                <svg id="icon-pause" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+
+              <button id="btn-next-track" type="button" aria-label="Next Melody" class="p-1 text-white/85 hover:text-white active:scale-90 transition">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quranic Verse Quote -->
+      <div class="mt-12 text-center px-2 reveal reveal-delay-1">
+        <p class="text-[13.5px] leading-[1.75] text-[#4C4742] font-normal">
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir”
+        </p>
+        <p class="font-script-main text-[28px] text-rose font-semibold mt-5">
+          Qs. Ar-Rum: 21
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TROPICAL BEACH DIVIDER ILLUSTRATION ==================== -->
+    <div class="w-full overflow-hidden mt-2 reveal" id="tropical-divider-top"></div>
+
+    <!-- ==================== 4. GROOM & BRIDE SECTION ==================== -->
+    <section class="relative px-7 pt-10 pb-14 flex flex-col items-center">
+      
+      <!-- Opening Invitation Greeting -->
+      <p class="text-center text-[13px] leading-[1.65] text-[#4C4742] font-medium px-2 mb-6 reveal">
+        Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara :
+      </p>
+
+      <!-- Section Heading with Flanking Floral Bouquets -->
+      <div class="w-full flex items-center justify-center gap-2 reveal">
+        <div class="w-16 flex-shrink-0" id="gb-floral-left"></div>
+        <div class="text-center">
+          <p class="text-[14px] font-bold text-[#3F3A35] tracking-wide mb-0.5">
+            Syukuran Pernikahan
+          </p>
+          <h2 class="font-script-main text-[36px] text-sage font-bold text-center leading-none">
+            Groom &amp; Bride
+          </h2>
+        </div>
+        <div class="w-16 flex-shrink-0 scale-x-[-1]" id="gb-floral-right"></div>
+      </div>
+
+      <!-- GROOM CARD (Left Frame, Right Text) -->
+      <div class="w-full flex items-center justify-start gap-4 mt-8 px-1 reveal reveal-delay-1">
+        <!-- Ornate Scalloped Terracotta Portrait Frame -->
+        <div class="relative w-[124px] h-[124px] flex-shrink-0 flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 140 140" fill="none">
+            <!-- Outer Scalloped Terracotta Ring -->
+            <path d="M70 6 C78 6, 83 12, 91 14 C99 16, 107 13, 113 19 C119 25, 116 33, 120 40 C124 47, 132 50, 133 58 C134 66, 127 72, 127 80 C127 88, 134 94, 131 102 C128 110, 120 111, 115 118 C110 125, 112 133, 104 136 C96 139, 90 133, 82 135 C74 137, 68 140, 60 137 C52 134, 49 126, 41 123 C33 120, 25 124, 19 118 C13 112, 17 104, 13 96 C9 88, 3 84, 4 76 C5 68, 12 63, 13 55 C14 47, 8 40, 12 32 C16 24, 24 25, 30 19 C36 13, 37 6, 45 4 C53 2, 62 6, 70 6 Z" fill="#C98A7E" stroke="#B57265" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="55" fill="#FFFDF9" stroke="#B57265" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="50" fill="#F8F3EB"/>
+          </svg>
+          <!-- Groom Bust Portrait -->
+          <svg class="relative z-10 w-[94px] h-[94px] rounded-full" viewBox="0 0 100 100" fill="none">
+            <clipPath id="groomClip">
+              <circle cx="50" cy="50" r="46"/>
+            </clipPath>
+            <g clip-path="url(#groomClip)">
+              <!-- Shoulders & White Baju Melayu -->
+              <path d="M16 98 C16 78, 32 72, 50 72 C68 72, 84 78, 84 98 Z" fill="#FAF8F4" stroke="#E2DCD0" stroke-width="1.2"/>
+              <path d="M42 73 Q50 82 58 73" stroke="#D5CEC0" stroke-width="1.5" fill="none"/>
+              <line x1="50" y1="78" x2="50" y2="98" stroke="#D5CEC0" stroke-width="1.2"/>
+              <circle cx="50" cy="84" r="1.5" fill="#B8AFA0"/>
+              <circle cx="50" cy="92" r="1.5" fill="#B8AFA0"/>
+              <!-- Neck & Face -->
+              <rect x="44" y="60" width="12" height="14" rx="5" fill="#EBBF9F"/>
+              <path d="M33 41 C33 25, 67 25, 67 41 C67 59, 60 68, 50 68 C40 68, 33 59, 33 41 Z" fill="#F5CBB0"/>
+              <circle cx="32" cy="46" r="3.5" fill="#EBBF9F"/>
+              <circle cx="68" cy="46" r="3.5" fill="#EBBF9F"/>
+              <!-- Peci -->
+              <path d="M31 35 C31 18, 69 18, 69 35 L68 38 C55 36, 45 36, 32 38 Z" fill="#24201E"/>
+              <!-- Eyes & Smile -->
+              <path d="M39 41 Q43 39 46 41" stroke="#3A2E28" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M54 41 Q57 39 61 41" stroke="#3A2E28" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <circle cx="43" cy="46" r="1.9" fill="#2C221E"/>
+              <circle cx="57" cy="46" r="1.9" fill="#2C221E"/>
+              <path d="M46 56 Q50 60 54 56" stroke="#B67665" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
         </div>
 
-        <!-- SECTION A: BISMILLAH & GREETING -->
-        <header class="text-center relative z-10">
-          <p class="font-arabic text-2xl sm:text-3xl text-gold-600 leading-relaxed mb-3 select-none" dir="rtl" lang="ar">
-            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+        <!-- Groom Name & Parents -->
+        <div class="text-left flex-1">
+          <h3 id="display-groom-name" class="font-script-main text-[36px] text-sage font-bold leading-none">
+            Fauzi
+          </h3>
+          <p class="text-[12px] text-ink-muted mt-1.5 leading-relaxed">
+            Putra dari<br/>
+            <span id="display-groom-parents" class="font-medium text-[#4C4742]">Alm. Bapak Mahpud &amp; Almh. Ibu Anon</span>
           </p>
+        </div>
+      </div>
 
-          <h2 class="font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-wide mb-3">
-            Assalamu’alaikum Warahmatullahi Wabarakatuh
+      <!-- BRIDE CARD (Left Text, Right Frame) -->
+      <div class="w-full flex items-center justify-end gap-4 mt-8 px-1 reveal reveal-delay-2">
+        <!-- Bride Name & Parents -->
+        <div class="text-right flex-1">
+          <h3 id="display-bride-name" class="font-script-main text-[33px] text-sage font-bold leading-tight">
+            Sri Apriani, S.Sos
+          </h3>
+          <p class="text-[12px] text-ink-muted mt-1.5 leading-relaxed">
+            Putri dari<br/>
+            <span id="display-bride-parents" class="font-medium text-[#4C4742]">Bapak E. Nasrudin, S.Pd.I &amp; Almh. Ibu Mamas</span>
+          </p>
+        </div>
+
+        <!-- Ornate Scalloped Terracotta Portrait Frame -->
+        <div class="relative w-[124px] h-[124px] flex-shrink-0 flex items-center justify-center">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 140 140" fill="none">
+            <path d="M70 6 C78 6, 83 12, 91 14 C99 16, 107 13, 113 19 C119 25, 116 33, 120 40 C124 47, 132 50, 133 58 C134 66, 127 72, 127 80 C127 88, 134 94, 131 102 C128 110, 120 111, 115 118 C110 125, 112 133, 104 136 C96 139, 90 133, 82 135 C74 137, 68 140, 60 137 C52 134, 49 126, 41 123 C33 120, 25 124, 19 118 C13 112, 17 104, 13 96 C9 88, 3 84, 4 76 C5 68, 12 63, 13 55 C14 47, 8 40, 12 32 C16 24, 24 25, 30 19 C36 13, 37 6, 45 4 C53 2, 62 6, 70 6 Z" fill="#C98A7E" stroke="#B57265" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="55" fill="#FFFDF9" stroke="#B57265" stroke-width="1.5"/>
+            <circle cx="70" cy="70" r="50" fill="#F8F3EB"/>
+          </svg>
+          <!-- Bride Bust Portrait -->
+          <svg class="relative z-10 w-[94px] h-[94px] rounded-full" viewBox="0 0 100 100" fill="none">
+            <clipPath id="brideClip">
+              <circle cx="50" cy="50" r="46"/>
+            </clipPath>
+            <g clip-path="url(#brideClip)">
+              <!-- Hijab & Bridal Veil -->
+              <path d="M18 46 C16 20, 84 20, 82 46 C86 72, 88 98, 84 102 L16 102 C12 98, 14 72, 18 46 Z" fill="#FAF8F4" stroke="#E2DCD0" stroke-width="1.2"/>
+              <!-- Face Opening -->
+              <path d="M32 42 C32 25, 68 25, 68 42 C68 60, 60 69, 50 69 C40 69, 32 60, 32 42 Z" fill="#F6D1BA"/>
+              <!-- Hijab Drape Folds -->
+              <path d="M29 58 Q50 78 71 58" stroke="#DFD8CA" stroke-width="1.3" fill="none"/>
+              <path d="M22 72 Q50 94 78 72" stroke="#E5DFD3" stroke-width="1.2" fill="none"/>
+              <!-- Eyes, Blush & Smile -->
+              <path d="M39 42 Q42 40 45 42" stroke="#4A3A33" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <path d="M55 42 Q58 40 61 42" stroke="#4A3A33" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+              <circle cx="42" cy="46" r="1.8" fill="#2C221E"/>
+              <circle cx="58" cy="46" r="1.8" fill="#2C221E"/>
+              <circle cx="38" cy="52" r="3" fill="#E89D8E" opacity="0.45"/>
+              <circle cx="62" cy="52" r="3" fill="#E89D8E" opacity="0.45"/>
+              <path d="M46 57 Q50 61 54 57" stroke="#C47868" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EVENT DETAILS ("THE DETAILS") ==================== -->
+    <section class="relative w-full pt-14 pb-16 px-7 overflow-hidden flex flex-col items-center text-center">
+      
+      <!-- Draped Curtains Framing The Details Section (Feathered Top & Bottom Edges) -->
+      <div class="pointer-events-none absolute top-0 left-0 w-full h-full z-0 flex justify-between curtain-seamless-mask">
+        <!-- Left Curtain -->
+        <svg class="w-[34%] h-full" viewBox="0 0 160 560" fill="none" preserveAspectRatio="none">
+          <path d="M0 0 H155 C135 80, 95 175, 25 240 L25 248 C45 345, 58 455, 72 560 L0 560 Z" fill="url(#curtainGradL)"/>
+          <path d="M18 0 C22 100, 18 185, 20 241 C28 340, 32 455, 36 560" stroke="#DFC89E" stroke-opacity="0.45" stroke-width="4"/>
+          <path d="M55 0 C48 95, 36 178, 22 241 C35 342, 44 455, 52 560" stroke="#FFFDF8" stroke-opacity="0.55" stroke-width="3"/>
+          <path d="M105 0 C85 88, 55 170, 24 243" stroke="#D9BE8F" stroke-opacity="0.4" stroke-width="2.5"/>
+          <path d="M0 237 Q14 247 27 240" stroke="#9B7E74" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Right Curtain -->
+        <svg class="w-[34%] h-full" viewBox="0 0 160 560" fill="none" preserveAspectRatio="none">
+          <path d="M160 0 H5 C25 80, 65 175, 135 240 L135 248 C115 345, 102 455, 88 560 L160 560 Z" fill="url(#curtainGradR)"/>
+          <path d="M142 0 C138 100, 142 185, 140 241 C132 340, 128 455, 124 560" stroke="#DFC89E" stroke-opacity="0.45" stroke-width="4"/>
+          <path d="M105 0 C112 95, 124 178, 138 241 C125 342, 116 455, 108 560" stroke="#FFFDF8" stroke-opacity="0.55" stroke-width="3"/>
+          <path d="M55 0 C75 88, 105 170, 136 243" stroke="#D9BE8F" stroke-opacity="0.4" stroke-width="2.5"/>
+          <path d="M160 237 Q146 247 133 240" stroke="#9B7E74" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Side Florals on Details Curtains -->
+      <div class="pointer-events-none absolute top-[175px] left-0 z-10 w-20" id="details-floral-left"></div>
+      <div class="pointer-events-none absolute top-[175px] right-0 z-10 w-20 scale-x-[-1]" id="details-floral-right"></div>
+
+      <!-- Details Content -->
+      <div class="relative z-20 flex flex-col items-center w-full">
+        <h2 class="font-script-main text-[40px] text-rose font-bold reveal">
+          The Details
+        </h2>
+
+        <!-- Single Unified Event: Syukuran Pernikahan -->
+        <div class="mt-6 reveal reveal-delay-1">
+          <h3 class="text-[18px] font-bold text-[#3E3934] tracking-wide">
+            Syukuran Pernikahan
+          </h3>
+          <p id="display-event-date" class="text-[15.5px] font-bold text-[#3E3934] mt-1.5">
+            26 Desember 2026
+          </p>
+          <p id="display-event-time" class="text-[14px] font-semibold text-[#4C4742] mt-1">
+            pukul 13.00 s.d selesai
+          </p>
+        </div>
+
+        <!-- Lokasi (Diatur melalui VENUE_CONFIG di bawah) -->
+        <div class="mt-7 reveal reveal-delay-2">
+          <h3 class="font-script-main text-[34px] text-rose font-bold leading-none">
+            Lokasi
+          </h3>
+          <p id="display-venue-name" class="text-[13.5px] font-semibold text-[#3E3934] mt-2">
+            Jl. Sandyakala
+          </p>
+          <p id="display-venue-address" class="text-[12px] text-[#6C655E] mt-0.5 max-w-[260px] mx-auto leading-relaxed">
+            <!-- Diisi otomatis dari VENUE_CONFIG.address -->
+          </p>
+          <div class="mt-3 flex items-center justify-center gap-2.5">
+            <button id="btn-open-gmaps" type="button" class="px-9 py-1.5 rounded-full border border-[#8D857B] bg-white/85 hover:bg-sage hover:text-white hover:border-sage text-[13px] font-medium text-[#5A534C] transition shadow-sm active:scale-95">
+              Gmaps
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Countdown Boxes -->
+        <div class="mt-8 w-full max-w-[305px] reveal reveal-delay-3">
+          <p class="text-[11px] uppercase tracking-[0.14em] font-semibold text-rose mb-2.5">
+            Menuju Hari Syukuran
+          </p>
+          <div class="grid grid-cols-4 gap-2">
+            <div class="bg-white/90 border border-[#E5DDD0] rounded-2xl py-2.5 px-1 shadow-xs">
+              <span id="cd-days" class="block text-[18px] font-bold text-sage leading-none">00</span>
+              <span class="block text-[10px] text-ink-muted mt-1 font-medium">Hari</span>
+            </div>
+            <div class="bg-white/90 border border-[#E5DDD0] rounded-2xl py-2.5 px-1 shadow-xs">
+              <span id="cd-hours" class="block text-[18px] font-bold text-sage leading-none">00</span>
+              <span class="block text-[10px] text-ink-muted mt-1 font-medium">Jam</span>
+            </div>
+            <div class="bg-white/90 border border-[#E5DDD0] rounded-2xl py-2.5 px-1 shadow-xs">
+              <span id="cd-mins" class="block text-[18px] font-bold text-sage leading-none">00</span>
+              <span class="block text-[10px] text-ink-muted mt-1 font-medium">Menit</span>
+            </div>
+            <div class="bg-white/90 border border-[#E5DDD0] rounded-2xl py-2.5 px-1 shadow-xs">
+              <span id="cd-secs" class="block text-[18px] font-bold text-sage leading-none">00</span>
+              <span class="block text-[10px] text-ink-muted mt-1 font-medium">Detik</span>
+            </div>
+          </div>
+
+          <!-- Wedding Day Note Underneath Countdown -->
+          <p class="mt-4 text-[12.5px] leading-[1.65] text-[#4C4742] font-medium bg-white/85 border border-[#EAE2D3] rounded-2xl px-4 py-3 shadow-xs">
+            Syukuran ini dilaksanakan untuk menuju hari bahagia pernikahan kami pada <span class="font-bold text-[#3A3530]">Senin, 28 Desember 2026</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KONFIRMASI KEHADIRAN & DOA + CLOSING SCENE ==================== -->
+    <section class="relative pt-4 pb-0 flex flex-col items-center text-center overflow-hidden">
+      
+      <!-- Closing Islamic Dua / Prayer -->
+      <div class="px-8 mb-8 reveal">
+        <p class="text-[13px] leading-[1.78] text-[#4C4742]">
+          Doakan kami,<br/>
+          agar rumah yang kami bangun menjadi tempat berlabuhnya kebaikan, cinta yang kami genggam menjadi penenang jiwa, dan setiap langkah dalam pernikahan ini menjadi jembatan yang membawa kami semakin dekat kepada rahmat dan surga-Nya
+        </p>
+      </div>
+
+      <!-- Konfirmasi Kehadiran & Doa Card -->
+      <div class="w-full px-5 z-20 reveal reveal-delay-1">
+        <div class="bg-[#FAF6EE] border border-[#E6DEC8] rounded-[28px] p-6 shadow-[0_10px_30px_rgba(74,69,64,0.06)] text-center">
+          <p class="text-[10.5px] font-bold tracking-[0.18em] text-[#8A7D56] uppercase">
+            KONFIRMASI KEHADIRAN &amp; DOA
+          </p>
+          <h2 class="font-serif-title text-[28px] font-semibold text-[#3B4232] mt-1">
+            Ucapan &amp; Doa Restu
           </h2>
 
-          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
-            Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara
-          </p>
-
-          <div class="mt-6 mb-4">
-            <p class="font-serif text-lg sm:text-2xl tracking-[0.28em] text-gold-600 font-semibold uppercase">
-              SYUKURAN
-            </p>
-            <h1 class="font-script text-5xl sm:text-6xl gold-title -mt-1 sm:-mt-2 py-1 leading-tight">
-              Pernikahan
-            </h1>
-            <div class="flex items-center justify-center gap-2 mt-1">
-              <span class="h-px w-14 bg-gold-400/70"></span>
-              <span class="w-2 h-2 rotate-45 bg-gold-500"></span>
-              <span class="h-px w-14 bg-gold-400/70"></span>
-            </div>
-          </div>
-
-          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
-            Sebagai ungkapan rasa syukur serta memohon doa restu atas niat baik kami untuk melangsungkan pernikahan, mohon doa restu agar seluruh rangkaian diberikan kelancaran dan keberkahan.
-          </p>
-        </header>
-
-        <!-- SECTION B: COUPLE NAMES -->
-        <section class="my-8 sm:my-9 text-center relative z-10 reveal" aria-label="Mempelai">
-          <div class="py-3 px-2">
-            <h2 class="font-serif italic text-4xl sm:text-5xl font-semibold text-sage-700 tracking-wide">
-              Fauzi
-            </h2>
-
-            <div class="flex items-center justify-center gap-3 my-2">
-              <span class="h-px w-10 bg-gold-400/70"></span>
-              <span class="font-serif italic text-xl sm:text-2xl text-gold-600 font-medium">
-                dan
-              </span>
-              <span class="h-px w-10 bg-gold-400/70"></span>
-            </div>
-
-            <h2 class="font-serif italic text-4xl sm:text-5xl font-semibold text-sage-700 tracking-wide">
-              Sri Apriani, S.Sos
-            </h2>
-          </div>
-
-          <!-- Heart Divider -->
-          <div class="flex items-center justify-center gap-3 mt-3">
-            <span class="h-px w-16 bg-gold-400/60"></span>
-            <svg class="w-4 h-4 text-gold-500" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="h-px w-16 bg-gold-400/60"></span>
-          </div>
-        </section>
-
-        <!-- SECTION C: SAVE THE DATE, COUNTDOWN & EVENT DETAILS -->
-        <section class="my-8 relative z-10 reveal" aria-label="Waktu dan Tempat Acara">
-          <div class="flex items-center justify-center gap-3 mb-5">
-            <span class="h-px w-10 bg-gold-400/70"></span>
-            <h3 class="font-serif text-base sm:text-lg font-semibold tracking-[0.26em] text-gold-600 uppercase">
-              SAVE THE DATE
-            </h3>
-            <span class="h-px w-10 bg-gold-400/70"></span>
-          </div>
-
-          <!-- Live Countdown Timer -->
-          <div class="mb-6">
-            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
-              <div class="bg-ivory-50 border border-gold-400/55 rounded-2xl py-2.5 px-1 text-center">
-                <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
-                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Hari</span>
-              </div>
-              <div class="bg-ivory-50 border border-gold-400/55 rounded-2xl py-2.5 px-1 text-center">
-                <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
-                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Jam</span>
-              </div>
-              <div class="bg-ivory-50 border border-gold-400/55 rounded-2xl py-2.5 px-1 text-center">
-                <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
-                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Menit</span>
-              </div>
-              <div class="bg-ivory-50 border border-gold-400/55 rounded-2xl py-2.5 px-1 text-center">
-                <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
-                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Detik</span>
-              </div>
-            </div>
-            <p id="cd-status" class="text-center text-[11px] text-sage-600 font-medium mt-2 tracking-wide"></p>
-          </div>
-
-          <!-- Three-Column Event Details Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 items-stretch bg-ivory-50 border border-gold-400/45 rounded-2xl p-4 sm:py-5 sm:px-2">
-            <!-- Column 1: HARI -->
-            <div class="flex flex-col items-center text-center px-2 sm:border-r sm:border-gold-400/40">
-              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100 flex items-center justify-center text-gold-600 mb-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-              </div>
-              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
-                HARI
-              </span>
-              <p class="text-xs sm:text-[13px] font-bold text-charcoal leading-snug">
-                SABTU<br/>26 DESEMBER 2026
-              </p>
-            </div>
-
-            <!-- Column 2: WAKTU -->
-            <div class="flex flex-col items-center text-center px-2 pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-r border-gold-400/40">
-              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100 flex items-center justify-center text-gold-600 mb-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polyline points="12 7 12 12 15 14"/>
-                </svg>
-              </div>
-              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
-                WAKTU
-              </span>
-              <p class="text-xs sm:text-[13px] font-bold text-charcoal leading-snug">
-                13.00 WIB<br/>– SELESAI
-              </p>
-            </div>
-
-            <!-- Column 3: TEMPAT -->
-            <div class="flex flex-col items-center text-center px-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-gold-400/40">
-              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100 flex items-center justify-center text-gold-600 mb-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
-                TEMPAT
-              </span>
-              <p class="text-xs sm:text-[13px] font-semibold text-charcoal leading-snug">
-                Rumah Mempelai<br/>Perempuan
-              </p>
-            </div>
-          </div>
-
-          <!-- Address Block -->
-          <div class="mt-6 text-center px-2">
-            <div class="inline-flex items-start justify-center gap-2 max-w-sm mx-auto">
-              <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
-              </svg>
-              <address class="not-italic text-xs sm:text-sm font-medium text-charcoal leading-relaxed text-left sm:text-center">
-                Kp Pareang RT 01 RW 08<br/>
-                Desa Cijengkol<br/>
-                Kecamatan Caringin<br/>
-                Kabupaten Sukabumi
-              </address>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Kp+Pareang+Desa+Cijengkol+Kecamatan+Caringin+Kabupaten+Sukabumi"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-500 text-white text-xs font-medium tracking-wide active:scale-95 transition-transform"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Buka Google Maps</span>
-              </a>
-
-              <button
-                id="save-calendar-btn"
-                type="button"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory-50 border border-gold-500/70 text-gold-700 text-xs font-medium tracking-wide active:scale-95 transition-transform cursor-pointer"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2"/>
-                  <line x1="16" y1="2" x2="16" y2="6"/>
-                  <line x1="8" y1="2" x2="8" y2="6"/>
-                  <line x1="3" y1="10" x2="21" y2="10"/>
-                </svg>
-                <span>Simpan Kalender</span>
-              </button>
-
-              <button
-                id="copy-address-btn"
-                type="button"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory-50 border border-gold-500/70 text-gold-700 text-xs font-medium tracking-wide active:scale-95 transition-transform cursor-pointer"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
-                </svg>
-                <span>Salin Alamat</span>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Divider -->
-        <div class="flex items-center justify-center gap-2 my-7 reveal" aria-hidden="true">
-          <span class="h-px w-16 bg-gold-400/60"></span>
-          <span class="w-2 h-2 rotate-45 border border-gold-500"></span>
-          <span class="h-px w-16 bg-gold-400/60"></span>
-        </div>
-
-        <!-- SECTION D: CLOSING PRAYER & SIGNATURE -->
-        <section class="text-center relative z-10 reveal" aria-label="Penutup Undangan">
-          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto mb-4">
-            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk berbagi kebahagiaan serta memberikan doa dan restu kepada kami.
-          </p>
-
-          <p class="text-xs sm:text-sm text-charcoal/90 font-medium mb-4 inline-flex items-center justify-center gap-1.5 flex-wrap">
-            <span>Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</span>
-            <svg class="w-3.5 h-3.5 text-gold-500 inline" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-          </p>
-
-          <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal tracking-wide mb-3">
-            Wassalamu’alaikum Warahmatullahi Wabarakatuh
-          </h3>
-
-          <div class="flex items-center justify-center gap-2 my-3" aria-hidden="true">
-            <span class="h-px w-12 bg-gold-400/70"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-gold-500"></span>
-            <span class="h-px w-12 bg-gold-400/70"></span>
-          </div>
-
-          <p class="text-xs text-charcoal/80 mb-1">Hormat kami,</p>
-          <p class="font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-wide">
-            Keluarga Besar Mempelai Perempuan
-          </p>
-        </section>
-
-        <!-- SECTION E: CLEAN RSVP & GUESTBOOK (Starts at 0 Ucapan) -->
-        <section class="mt-10 pt-8 border-t border-gold-400/40 relative z-10 reveal" aria-label="Ucapan dan Doa Restu">
-          <div class="text-center mb-5">
-            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-600 font-semibold">
-              Konfirmasi Kehadiran & Doa
-            </p>
-            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-sage-700 mt-0.5">
-              Ucapan & Doa Restu
-            </h3>
-          </div>
-
-          <form id="rsvp-form" class="bg-ivory-50 border border-gold-400/50 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <!-- Form Box -->
+          <form id="inline-rsvp-form" class="mt-5 bg-[#FCF9F2] border border-[#E6DEC8] rounded-2xl p-4 text-left space-y-3.5">
             <div>
-              <label for="guest-name-input" class="block text-xs font-medium text-charcoal/85 mb-1">
+              <label for="rsvp-name" class="block text-[12px] font-semibold text-[#4A473E] mb-1.5">
                 Nama Lengkap
               </label>
               <input
-                id="guest-name-input"
                 type="text"
+                id="rsvp-name"
                 required
                 placeholder="Masukkan nama Anda..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold-600"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C5] bg-white text-[13px] text-[#3F3B34] placeholder:text-[#B3ACA0] focus:outline-none focus:border-[#5D6B52]"
               />
             </div>
 
             <div>
-              <label for="attendance-select" class="block text-xs font-medium text-charcoal/85 mb-1">
+              <label for="rsvp-status" class="block text-[12px] font-semibold text-[#4A473E] mb-1.5">
                 Konfirmasi Kehadiran
               </label>
-              <select
-                id="attendance-select"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal focus:outline-none focus:border-gold-600"
-              >
-                <option value="Hadir">InsyaAllah Hadir</option>
-                <option value="Masih Ragu">Masih Ragu</option>
-                <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
-              </select>
+              <div class="relative">
+                <select
+                  id="rsvp-status"
+                  class="w-full appearance-none px-3.5 py-2.5 rounded-xl border border-[#DFD7C5] bg-white text-[13px] font-medium text-[#3F3B34] focus:outline-none focus:border-[#5D6B52]"
+                >
+                  <option value="InsyaAllah Hadir">InsyaAllah Hadir</option>
+                  <option value="Maaf Berhalangan Hadir">Maaf Berhalangan Hadir</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#5D6B52]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/>
+                  </svg>
+                </div>
+              </div>
             </div>
 
             <div>
-              <label for="wish-message-input" class="block text-xs font-medium text-charcoal/85 mb-1">
-                Ucapan & Doa untuk Mempelai
+              <label for="rsvp-message" class="block text-[12px] font-semibold text-[#4A473E] mb-1.5">
+                Ucapan &amp; Doa untuk Mempelai
               </label>
               <textarea
-                id="wish-message-input"
+                id="rsvp-message"
                 rows="3"
                 required
-                placeholder="Tuliskan doa restu untuk Fauzi & Sri Apriani..."
-                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold-600 resize-none"
+                placeholder="Tuliskan doa restu untuk Fauzi &amp; Sri Apriani..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD7C5] bg-white text-[13px] text-[#3F3B34] placeholder:text-[#B3ACA0] focus:outline-none focus:border-[#5D6B52] resize-none"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              class="w-full py-3 px-5 rounded-xl bg-sage-600 text-white text-xs sm:text-sm font-medium tracking-wider active:scale-[0.99] transition-transform cursor-pointer"
+              class="w-full py-3 rounded-xl bg-[#5D6B52] hover:bg-[#4E5B44] text-white text-[13px] font-semibold shadow-sm transition active:scale-[0.99]"
             >
-              Kirim Ucapan & Doa
+              Kirim Ucapan &amp; Doa
             </button>
           </form>
 
-          <!-- Guest Wishes Feed (Empty until guests submit) -->
-          <div class="mt-5">
-            <div class="flex items-center justify-between text-xs text-charcoal/75 mb-2.5 px-1">
-              <span class="font-medium">Doa Restu dari Tamu Undangan</span>
-              <span id="wishes-count" class="px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-700 font-semibold">
+          <!-- Doa Restu Counter & List -->
+          <div class="mt-6 text-left">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[12.5px] font-semibold text-[#4A473E]">
+                Doa Restu dari Tamu Undangan
+              </span>
+              <span id="wishes-count-badge" class="px-3 py-1 rounded-full bg-[#EFE8D5] text-[#6E6346] text-[11px] font-bold">
                 0 Ucapan
               </span>
             </div>
 
-            <div id="wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto wishes-scroll pr-1"></div>
+            <div id="wishes-list-container" class="space-y-2.5 max-h-[240px] overflow-y-auto pr-0.5">
+              <!-- Empty state or wish items injected by JS -->
+            </div>
           </div>
-        </section>
 
-        <div class="mt-8 text-center opacity-75">
-          <p class="text-[11px] font-serif italic text-gold-700">
-            Fauzi &amp; Sri Apriani, S.Sos • 26.12.2026
+          <!-- Footer Signature inside Card -->
+          <p class="mt-6 font-serif-title italic text-[13px] text-[#7D745C]">
+            Fauzi &amp; Sri Apriani, S.Sos &bull; 26.12.2026
           </p>
         </div>
-      </article>
+      </div>
 
-      <!-- Bottom-Right Lightweight Corner Botanical -->
-      <svg viewBox="0 0 200 200" fill="none" class="absolute -bottom-3 -right-3 sm:-bottom-5 sm:-right-6 w-36 sm:w-48 z-20 pointer-events-none rotate-180" aria-hidden="true">
-        <path d="M8 118 C30 98, 62 94, 84 108 C62 122, 30 126, 8 118 Z" fill="#6E7D65"/>
-        <path d="M34 156 C44 130, 66 112, 88 118 C78 140, 56 156, 34 156 Z" fill="#586650"/>
-        <path d="M114 14 C100 38, 102 66, 116 84 C128 64, 130 34, 114 14 Z" fill="#6E7D65"/>
-        <g transform="translate(64, 60)">
-          <circle cx="0" cy="0" r="32" fill="#F2ECE0"/>
-          <path d="M-25 -8 C-28 -27, -6 -33, 0 -20 C6 -33, 28 -27, 25 -8 C35 2, 23 25, 6 21 C0 33, -22 27, -20 10 C-33 6, -31 -10, -25 -8 Z" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1"/>
-          <circle cx="0" cy="0" r="6.5" fill="#DEC692"/>
-        </g>
-        <g transform="translate(24, 96) scale(0.72)">
-          <circle cx="0" cy="0" r="28" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="1.2"/>
-          <circle cx="0" cy="0" r="5" fill="#C5A869"/>
-        </g>
-      </svg>
+      <!-- Bottom Mountain + Couple + "See You at Our Wedding Day" Scene -->
+      <div class="relative w-full mt-6 reveal reveal-delay-2">
+        <!-- Bottom Left Script Text -->
+        <div class="absolute bottom-7 left-6 z-20 text-left pointer-events-none">
+          <p class="font-script-main text-[34px] leading-[1.02] text-sage font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+            See You<br/>
+            at Our<br/>
+            Wedding Day
+          </p>
+        </div>
 
-    </div>
+        <svg class="w-full h-auto block" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Flying Birds -->
+          <g class="bird-anim" stroke="#7D5A4F" stroke-width="1.5" stroke-linecap="round" fill="none">
+            <path d="M168 65 Q173 59 178 64 Q183 59 188 65"/>
+            <path d="M148 92 Q152 87 156 91 Q160 87 164 92"/>
+            <path d="M270 78 Q275 72 280 77 Q285 72 290 78"/>
+          </g>
+
+          <!-- Soft Background Hills -->
+          <path d="M0 245 Q85 150 165 185 Q225 210 275 185 Q365 145 460 235 L460 320 L0 320 Z" fill="#A6BC7B" opacity="0.65"/>
+
+          <!-- Main Twin-Peak Green Mountain -->
+          <path d="M10 265 C75 195, 130 130, 175 112 C192 104, 204 115, 218 104 C236 90, 250 62, 266 62 C286 62, 340 160, 460 265 L460 320 L10 320 Z" fill="url(#mountainMain)"/>
+          <path d="M266 62 C270 112, 258 165, 245 235 L385 245 C335 170, 290 95, 266 62 Z" fill="#637E3C" opacity="0.3"/>
+
+          <!-- Meadow Foreground -->
+          <path d="M0 238 Q145 218 250 235 Q355 250 460 228 L460 320 L0 320 Z" fill="#A8BE78"/>
+          <path d="M0 265 Q180 248 460 272 L460 320 L0 320 Z" fill="#BDD090" opacity="0.7"/>
+
+          <!-- Couple Standing on Right Side -->
+          <g transform="translate(212, 65) scale(0.95)">
+            <!-- Groom -->
+            <g>
+              <rect x="26" y="176" width="21" height="72" rx="4" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1"/>
+              <rect x="52" y="176" width="21" height="72" rx="4" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1"/>
+              <path d="M21 247 C21 242, 34 241, 46 244 L47 253 C35 255, 21 254, 21 247 Z" fill="#5A3928"/>
+              <path d="M52 244 C64 241, 77 242, 77 247 C77 254, 63 255, 51 253 Z" fill="#5A3928"/>
+              <path d="M20 96 C20 84, 34 80, 49 80 C64 80, 78 84, 78 96 L82 178 L17 178 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1.2"/>
+              <rect x="19" y="138" width="61" height="44" rx="2" fill="#F3EFE6" stroke="#DFD8CA" stroke-width="1"/>
+              <path d="M20 94 C11 114, 10 142, 13 166 L23 166 C23 144, 24 120, 26 104 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1"/>
+              <circle cx="18" cy="170" r="5" fill="#F3CBB4"/>
+              <path d="M77 95 C85 114, 88 138, 86 156 L76 156 C76 138, 74 118, 72 104 Z" fill="#FAF8F4" stroke="#E6E1D6" stroke-width="1"/>
+              <rect x="43" y="68" width="12" height="14" rx="5" fill="#EBBF9F"/>
+              <path d="M33 43 C33 28, 65 28, 65 43 C65 61, 58 72, 49 72 C40 72, 33 61, 33 43 Z" fill="#F5CBB0"/>
+              <path d="M31 37 C31 21, 67 21, 67 37 L66 40 C54 38, 44 38, 32 40 Z" fill="#24201E"/>
+              <circle cx="42" cy="48" r="1.8" fill="#2C221E"/>
+              <circle cx="56" cy="48" r="1.8" fill="#2C221E"/>
+              <path d="M45 58 Q49 62 53 58" stroke="#B67665" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Bride -->
+            <g transform="translate(86, 12)">
+              <path d="M22 145 L66 145 L71 236 L17 236 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+              <path d="M23 84 C23 76, 33 73, 44 73 C55 73, 65 76, 65 84 L68 148 L20 148 Z" fill="#FDFBF7" stroke="#E5DFD3" stroke-width="1"/>
+              <path d="M16 54 C14 26, 74 26, 72 54 C76 84, 80 116, 74 134 C58 140, 30 140, 14 134 C8 116, 12 84, 16 54 Z" fill="#FAF8F4" stroke="#E2DCD0" stroke-width="1.1"/>
+              <path d="M27 48 C27 32, 61 32, 61 48 C61 65, 54 74, 44 74 C34 74, 27 65, 27 48 Z" fill="#F6D1BA"/>
+              <circle cx="37" cy="50" r="1.7" fill="#2C221E"/>
+              <circle cx="51" cy="50" r="1.7" fill="#2C221E"/>
+              <path d="M40 59 Q44 63 48 59" stroke="#C47868" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M22 86 C10 104, 4 124, 1 136 L11 138 C14 126, 20 110, 25 96 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+              <path d="M65 86 C73 104, 72 122, 56 128 L52 120 C62 115, 62 104, 60 95 Z" fill="#FAF8F4" stroke="#E5DFD3" stroke-width="1"/>
+              <g transform="translate(34, 108)">
+                <circle cx="7" cy="7" r="4.5" fill="#7B2D3B"/>
+                <circle cx="14" cy="8" r="4" fill="#E8B4A8"/>
+                <circle cx="10" cy="4" r="3.8" fill="#F6E6DF"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
   </main>
 
-  <!-- =====================================================================
-       JAVASCRIPT (OPTIMIZED FOR MOBILE)
-  ====================================================================== -->
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#4A4540] text-white text-[12.5px] font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+    Berhasil!
+  </div>
+
+  <!-- ==================== GMAPS / DIRECTIONS MODAL ==================== -->
+  <div id="modal-gmaps" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-[#FCF9F2] w-full max-w-[390px] rounded-3xl p-6 shadow-2xl border border-[#EAE2D3] text-center">
+      <div class="w-12 h-12 rounded-full bg-sage/15 text-sage mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+        </svg>
+      </div>
+      <h3 class="font-script-main text-[32px] text-rose font-bold mt-2">Lokasi Acara</h3>
+      <p id="modal-venue-name" class="text-[14px] font-semibold text-[#3E3934] mt-1">Jl. Sandyakala</p>
+      <p id="modal-venue-address" class="text-[12px] text-[#6C655E] mt-0.5 leading-relaxed"></p>
+      <p class="text-[11.5px] text-ink-muted mt-1">Sabtu, 26 Desember 2026 &bull; Pukul 13.00 s.d Selesai</p>
+
+      <!-- Map Preview Container (Otomatis menampilkan Google Maps Embed jika diisi di VENUE_CONFIG.embedUrl) -->
+      <div id="modal-map-preview" class="mt-4 w-full h-44 rounded-2xl bg-[#EEF2E3] border border-[#DCE3CA] relative overflow-hidden flex items-center justify-center">
+        <svg class="w-full h-full" viewBox="0 0 320 140" fill="none">
+          <path d="M0 30 Q120 45 320 20" stroke="#FCF9F2" stroke-width="10"/>
+          <path d="M70 0 Q95 75 60 140" stroke="#FCF9F2" stroke-width="8"/>
+          <path d="M220 0 Q200 70 240 140" stroke="#FCF9F2" stroke-width="8"/>
+          <circle cx="160" cy="70" r="18" fill="#B97569" fill-opacity="0.2"/>
+          <circle cx="160" cy="70" r="7" fill="#B97569"/>
+        </svg>
+        <span class="absolute bottom-2 right-3 text-[10px] bg-white/90 px-2 py-0.5 rounded-full text-ink-muted">Pin Lokasi</span>
+      </div>
+
+      <div class="mt-5 flex gap-2.5">
+        <button id="btn-close-gmaps" type="button" class="flex-1 py-2.5 rounded-full border border-[#D4CCC0] text-[12.5px] font-medium text-[#5A544E] hover:bg-[#F5F0E6] transition">
+          Tutup
+        </button>
+        <a id="link-external-gmaps" href="https://maps.google.com/?q=Jl.+Sandyakala" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-full bg-sage text-white text-[12.5px] font-medium hover:bg-[#75854B] transition flex items-center justify-center">
+          Buka Google Maps
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & SVG GENERATORS ==================== -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Parse Guest Name from URL (?to=Nama+Tamu)
+    /* =========================================================================
+       PANDUAN KONFIGURASI LOKASI & MUSIK (UBAH DI SINI SAJA)
+       ========================================================================= */
+    const VENUE_CONFIG = {
+      // 1. Nama tempat / gedung / kediaman yang tampil di bagian "The Details"
+      name: "kp Pareang RT 01 RW 08 Desa Cijengkol kec.Caringin kab.Sukabumi",
+      // 2. Detail alamat lengkap (opsional, biarkan "" jika tidak perlu baris kedua)
+      address: "Kediaman Mempelai Wanita",
+      // 3. Link Google Maps saat tombol "Buka Google Maps" diklik (Copy dari Share -> Copy Link di Google Maps)
+      googleMapsUrl: "https://maps.google.com/?q=-6.888556,106.847580",
+      // 4. (Opsional) Link Embed iframe Google Maps (Copy URL di dalam src="..." dari Share -> Embed a map)
+      //    Biarkan "" jika hanya ingin memakai tampilan ilustrasi peta + tombol Buka Google Maps
+      embedUrl: ""
+    };
+
+    const MUSIC_CONFIG = {
+      // 1. Path file MP3 lokal (letakkan file .mp3 di folder yang sama dengan index.html) atau URL langsung .mp3
+      mp3Src: "music.mpeg",
+      // 2. Judul lagu yang tampil di kartu pemutar musik
+      title: "MUARA",
+      // 3. Nama penyanyi / keterangan di bawah judul lagu
+      artist: "Adera Ega",
+      // 4. Jika file MP3 belum tersedia / gagal dimuat, otomatis memutar instrumen lembut bawaan
+      fallbackToSynth: true
+    };
+    /* ========================================================================= */
+
+    /**
+     * 1. Reusable Watercolor Floral Bouquet SVG Generator
+     */
+    function createFloralBouquetSVG(variant = 'side') {
+      if (variant === 'side') {
+        return `
+          <svg viewBox="0 0 110 175" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <path d="M18 65 C35 35, 65 20, 88 12" stroke="#8C6E58" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="62" cy="24" rx="11" ry="4.5" transform="rotate(-28 62 24)" fill="#A3836B" opacity="0.8"/>
+            <ellipse cx="78" cy="17" rx="10" ry="4" transform="rotate(-22 78 17)" fill="#B59880" opacity="0.8"/>
+            <ellipse cx="48" cy="36" rx="10" ry="4" transform="rotate(-35 48 36)" fill="#8E9E63" opacity="0.75"/>
+            
+            <g stroke="#9D8977" stroke-width="1.1" opacity="0.85">
+              <path d="M22 92 Q28 125 22 158"/>
+              <path d="M35 95 Q42 128 38 162"/>
+              <path d="M48 92 Q56 122 54 152"/>
+            </g>
+            <g fill="#FAF6F0" stroke="#D8C9BC" stroke-width="0.7">
+              <circle cx="24" cy="118" r="2.2"/><circle cx="20" cy="132" r="2.4"/><circle cx="24" cy="146" r="2"/><circle cx="21" cy="158" r="2.2"/>
+              <circle cx="38" cy="115" r="2.3"/><circle cx="41" cy="130" r="2.1"/><circle cx="37" cy="145" r="2.5"/><circle cx="39" cy="160" r="2"/>
+              <circle cx="51" cy="112" r="2"/><circle cx="55" cy="126" r="2.3"/><circle cx="53" cy="140" r="2.1"/><circle cx="55" cy="151" r="1.9"/>
+            </g>
+
+            <g transform="translate(22, 42)">
+              <path d="M8 22 C4 8, 18 0, 24 10 C28 18, 18 28, 8 22 Z" fill="#FDF9F2" stroke="#DFD2C2" stroke-width="1"/>
+              <circle cx="15" cy="14" r="3" fill="#D4A67A"/>
+            </g>
+            <g transform="translate(46, 46)">
+              <circle cx="16" cy="16" r="14" fill="#E8C2B9" opacity="0.85"/>
+              <circle cx="16" cy="16" r="10" fill="#D49B8E" opacity="0.8"/>
+              <circle cx="16" cy="16" r="5" fill="#9E6256"/>
+            </g>
+            <g transform="translate(16, 66)">
+              <circle cx="17" cy="17" r="15" fill="#FAF2EC" stroke="#E5D5CA" stroke-width="1"/>
+              <path d="M10 17 Q17 9 24 17 Q17 25 10 17 Z" fill="#E8C4BA" opacity="0.7"/>
+              <circle cx="17" cy="17" r="4" fill="#C98A7E"/>
+            </g>
+            <g transform="translate(40, 74)">
+              <circle cx="14" cy="14" r="12" fill="#F2DDD6"/>
+              <circle cx="14" cy="14" r="7" fill="#C98A7E" opacity="0.75"/>
+              <circle cx="14" cy="14" r="3" fill="#8C5348"/>
+            </g>
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 90 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+          <path d="M48 52 C35 30, 22 18, 12 10" stroke="#8C6E58" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="26" cy="24" rx="9" ry="3.8" transform="rotate(38 26 24)" fill="#A3836B" opacity="0.8"/>
+          <ellipse cx="18" cy="16" rx="8" ry="3.5" transform="rotate(32 18 16)" fill="#8E9E63" opacity="0.75"/>
+          
+          <path d="M42 74 Q36 96 40 116" stroke="#9D8977" stroke-width="1"/>
+          <path d="M54 74 Q58 96 54 114" stroke="#9D8977" stroke-width="1"/>
+          <g fill="#FAF6F0" stroke="#D8C9BC" stroke-width="0.6">
+            <circle cx="39" cy="88" r="2"/><circle cx="37" cy="100" r="2.2"/><circle cx="40" cy="112" r="1.9"/>
+            <circle cx="56" cy="86" r="2"/><circle cx="57" cy="99" r="2.1"/><circle cx="54" cy="111" r="1.8"/>
+          </g>
+
+          <circle cx="44" cy="44" r="11" fill="#E8C2B9"/>
+          <circle cx="44" cy="44" r="6" fill="#B97569"/>
+          <circle cx="34" cy="58" r="12" fill="#FAF2EC" stroke="#E2D3C8" stroke-width="1"/>
+          <circle cx="34" cy="58" r="4" fill="#D49B8E"/>
+          <circle cx="54" cy="60" r="10" fill="#F2DDD6"/>
+          <circle cx="54" cy="60" r="4" fill="#9E6256"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * 2. Tropical Palm Trees & Coastal Cottages Divider SVG Generator
+     */
+    function createTropicalDividerSVG() {
+      return `
+        <svg viewBox="0 0 460 205" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+          <defs>
+            <linearGradient id="oceanWater" x1="230" y1="95" x2="230" y2="148" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A8D8DC"/>
+              <stop offset="60%" stop-color="#C5E6E8"/>
+              <stop offset="100%" stop-color="#E4F2F0"/>
+            </linearGradient>
+            <linearGradient id="sandSeamlessFade" x1="230" y1="138" x2="230" y2="205" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F4DFD0" stop-opacity="1"/>
+              <stop offset="55%" stop-color="#F8EBE0" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#FCF9F2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <path d="M0 102 Q75 82 145 96 Q220 75 305 92 Q385 78 460 95 L460 108 L0 108 Z" fill="#829D54"/>
+          <path d="M120 98 Q195 72 280 94 Q345 78 460 96 L460 106 L120 106 Z" fill="#6F8B44" opacity="0.8"/>
+
+          <g transform="translate(155, 84)">
+            <rect x="0" y="9" width="22" height="12" fill="#FDF9F2" stroke="#D5C8B8" stroke-width="0.7"/>
+            <polygon points="-2,9 11,1 24,9" fill="#C9735B"/>
+            <rect x="8" y="13" width="5" height="8" fill="#8B634B"/>
+            <rect x="25" y="10" width="26" height="11" fill="#F8F1E5" stroke="#D5C8B8" stroke-width="0.7"/>
+            <polygon points="23,10 38,2 53,10" fill="#D4846A"/>
+            <rect x="31" y="13" width="4" height="4" fill="#7D8C69"/>
+            <rect x="41" y="13" width="4" height="4" fill="#7D8C69"/>
+            <rect x="56" y="8" width="24" height="13" fill="#FDF9F2" stroke="#D5C8B8" stroke-width="0.7"/>
+            <polygon points="54,8 68,0 82,8" fill="#B86452"/>
+            <rect x="65" y="13" width="5" height="8" fill="#8B634B"/>
+            <rect x="86" y="10" width="20" height="11" fill="#F6EFE2"/>
+            <polygon points="84,10 96,3 108,10" fill="#C9735B"/>
+          </g>
+
+          <g stroke="#6C8443" stroke-width="1.4" fill="none">
+            <path d="M335 95 Q332 76 336 62"/>
+            <path d="M336 62 Q324 58 318 65 M336 62 Q326 52 318 54 M336 62 Q348 53 354 60 M336 62 Q347 61 352 68"/>
+            <path d="M395 94 Q398 74 394 58"/>
+            <path d="M394 58 Q382 54 376 61 M394 58 Q384 48 376 50 M394 58 Q406 49 412 56 M394 58 Q405 57 410 64"/>
+          </g>
+
+          <path d="M0 105 L460 105 L460 146 Q340 156 220 144 Q100 134 0 148 Z" fill="url(#oceanWater)"/>
+          <path d="M35 122 Q125 117 215 123" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+          <path d="M245 130 Q340 125 425 131" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+          <path d="M15 144 Q130 132 250 142 Q360 150 460 141" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.8"/>
+
+          <path d="M0 145 Q130 133 250 143 Q360 151 460 142 L460 205 L0 205 Z" fill="url(#sandSeamlessFade)"/>
+          <path d="M0 176 Q140 198 275 182 Q375 170 460 186 L460 205 L0 205 Z" fill="#FCF9F2" opacity="0.75"/>
+
+          <g>
+            <path d="M0 122 Q28 106 58 116 Q88 106 112 122 Q65 130 0 126 Z" fill="#637D3B"/>
+            <circle cx="46" cy="112" r="2.2" fill="#3E3A35"/>
+            <path d="M44 114 L48 114 L49 122 L43 122 Z" fill="#3E3A35"/>
+            <circle cx="62" cy="113" r="2.1" fill="#3E3A35"/>
+            <path d="M60 115 L64 115 L65 122 L59 122 Z" fill="#3E3A35"/>
+
+            <path d="M16 125 Q24 72 14 26" stroke="#7A6248" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <g transform="translate(14, 26)" stroke="#5C7A38" stroke-width="2" stroke-linecap="round" fill="none">
+              <path d="M0 0 Q-22 -8 -36 8"/>
+              <path d="M0 0 Q-18 -18 -34 -12"/>
+              <path d="M0 0 Q-4 -22 -14 -30"/>
+              <path d="M0 0 Q18 -18 32 -8"/>
+              <path d="M0 0 Q22 -6 34 10"/>
+              <path d="M0 0 Q12 8 20 20"/>
+            </g>
+
+            <path d="M68 122 Q62 76 74 34" stroke="#856B4F" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <g transform="translate(74, 34)" stroke="#688741" stroke-width="1.9" stroke-linecap="round" fill="none">
+              <path d="M0 0 Q-20 -6 -32 10"/>
+              <path d="M0 0 Q-16 -16 -30 -10"/>
+              <path d="M0 0 Q4 -20 14 -26"/>
+              <path d="M0 0 Q20 -14 32 -4"/>
+              <path d="M0 0 Q22 -2 30 14"/>
+              <path d="M0 0 Q-10 8 -16 20"/>
+            </g>
+
+            <path d="M104 122 Q108 86 100 54" stroke="#7A6248" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            <g transform="translate(100, 54)" stroke="#5C7A38" stroke-width="1.7" stroke-linecap="round" fill="none">
+              <path d="M0 0 Q-16 -5 -26 8"/>
+              <path d="M0 0 Q-12 -14 -24 -8"/>
+              <path d="M0 0 Q14 -14 24 -5"/>
+              <path d="M0 0 Q16 -3 24 10"/>
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * 3. Dual-Mode Audio Player (Real <audio id="bgMusic"> MP3 + Synth Fallback)
+     */
+    const bgMusicEl = document.getElementById('bgMusic');
+    let useRealMp3 = false;
+    let mp3Failed = false;
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let progressTimer = null;
+    let elapsedSeconds = 0;
+    const synthTotalSeconds = 250; // 04:10
+
+    const melodies = [
+      {
+        title: MUSIC_CONFIG.title,
+        tempo: 680,
+        wave: 'sine',
+        notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 493.88, 392.00, 329.63, 293.66]
+      },
+      {
+        title: "Kasih Abadi",
+        tempo: 760,
+        wave: 'triangle',
+        notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 261.63, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66]
+      },
+      {
+        title: "Sakinah Mawaddah",
+        tempo: 620,
+        wave: 'sine',
+        notes: [392.00, 440.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00, 329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 349.23, 329.63]
+      }
+    ];
+    let currentTrackIndex = 0;
+    let noteStep = 0;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateAudioUI() {
+      const songLabel = document.getElementById('audio-song-label');
+      const artistLabel = document.getElementById('audio-artist-label');
+      const curTimeEl = document.getElementById('audio-current-time');
+      const durTimeEl = document.getElementById('audio-duration');
+      const fillEl = document.getElementById('audio-progress-fill');
+
+      artistLabel.textContent = MUSIC_CONFIG.artist;
+
+      if (useRealMp3 && !mp3Failed) {
+        const cur = bgMusicEl.currentTime || 0;
+        const dur = isFinite(bgMusicEl.duration) && bgMusicEl.duration > 0 ? bgMusicEl.duration : synthTotalSeconds;
+        songLabel.textContent = MUSIC_CONFIG.title;
+        curTimeEl.textContent = formatTime(cur);
+        durTimeEl.textContent = formatTime(dur);
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        fillEl.style.width = `${pct}%`;
+      } else {
+        songLabel.textContent = melodies[currentTrackIndex].title;
+        curTimeEl.textContent = formatTime(elapsedSeconds);
+        durTimeEl.textContent = formatTime(synthTotalSeconds);
+        const pct = Math.min(100, Math.max(0, (elapsedSeconds / synthTotalSeconds) * 100));
+        fillEl.style.width = `${pct}%`;
+      }
+
+      document.getElementById('icon-play').classList.toggle('hidden', isPlaying);
+      document.getElementById('icon-pause').classList.toggle('hidden', !isPlaying);
+    }
+
+    // Bind real MP3 events
+    if (MUSIC_CONFIG.mp3Src) {
+      bgMusicEl.src = MUSIC_CONFIG.mp3Src;
+    }
+
+    bgMusicEl.addEventListener('loadedmetadata', () => {
+      useRealMp3 = true;
+      mp3Failed = false;
+      updateAudioUI();
+    });
+
+    bgMusicEl.addEventListener('timeupdate', () => {
+      if (useRealMp3 && !mp3Failed) {
+        updateAudioUI();
+      }
+    });
+
+    bgMusicEl.addEventListener('error', () => {
+      useRealMp3 = false;
+      mp3Failed = true;
+      if (isPlaying && MUSIC_CONFIG.fallbackToSynth) {
+        startSynthAudio();
+      }
+    });
+
+    function playSoftNote(freq, waveType = 'sine') {
       try {
-        const guestParam = new URLSearchParams(window.location.search).get('to');
-        if (guestParam && guestParam.trim()) {
-          const cleanName = guestParam.trim();
-          document.getElementById('cover-guest-name').textContent = cleanName;
-          document.getElementById('guest-name-input').value = cleanName;
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = waveType;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + 1.4);
       } catch (e) {}
+    }
 
-      // 2. Toast Notification Helper
-      let toastTimer;
-      function showToast(message) {
-        const box = document.getElementById('toast-box');
-        document.getElementById('toast-message').textContent = message;
-        box.classList.remove('opacity-0', '-translate-y-2');
-        box.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          box.classList.remove('opacity-100', 'translate-y-0');
-          box.classList.add('opacity-0', '-translate-y-2');
-        }, 2800);
-      }
+    function stopAllAudioTimers() {
+      clearInterval(melodyTimer);
+      clearInterval(progressTimer);
+    }
 
-      // 3. HTML5 MP3 Audio Player Controls
-      const bgMusic = document.getElementById('bgMusic');
-      const iconOn = document.getElementById('icon-music-on');
-      const iconOff = document.getElementById('icon-music-off');
-      let isPlaying = false;
+    function startSynthAudio() {
+      stopAllAudioTimers();
+      isPlaying = true;
+      updateAudioUI();
 
-      function syncMusicIcons() {
-        iconOn.classList.toggle('hidden', !isPlaying);
-        iconOff.classList.toggle('hidden', isPlaying);
-      }
+      const track = melodies[currentTrackIndex];
+      playSoftNote(track.notes[noteStep % track.notes.length], track.wave);
+      noteStep++;
 
-      function playMusic(silentFail = false) {
-        if (!bgMusic) return;
-        const playPromise = bgMusic.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              isPlaying = true;
-              syncMusicIcons();
-            })
-            .catch(() => {
-              isPlaying = false;
-              syncMusicIcons();
-              if (!silentFail) {
-                showToast('File music.mp3 belum tersedia');
-              }
-            });
-        }
-      }
+      melodyTimer = setInterval(() => {
+        const t = melodies[currentTrackIndex];
+        playSoftNote(t.notes[noteStep % t.notes.length], t.wave);
+        noteStep++;
+      }, track.tempo);
 
-      function pauseMusic() {
-        if (!bgMusic) return;
-        bgMusic.pause();
+      progressTimer = setInterval(() => {
+        elapsedSeconds = (elapsedSeconds + 1) % synthTotalSeconds;
+        updateAudioUI();
+      }, 1000);
+    }
+
+    function toggleAudioPlayback() {
+      if (isPlaying) {
         isPlaying = false;
-        syncMusicIcons();
+        bgMusicEl.pause();
+        stopAllAudioTimers();
+        updateAudioUI();
+        return;
       }
 
-      document.getElementById('music-toggle-btn').addEventListener('click', () => {
-        if (isPlaying) {
-          pauseMusic();
-          showToast('Musik latar dijeda');
-        } else {
-          playMusic(false);
-        }
-      });
+      if (!mp3Failed && bgMusicEl.getAttribute('src')) {
+        bgMusicEl.play()
+          .then(() => {
+            useRealMp3 = true;
+            isPlaying = true;
+            updateAudioUI();
+          })
+          .catch(() => {
+            useRealMp3 = false;
+            mp3Failed = true;
+            if (MUSIC_CONFIG.fallbackToSynth) {
+              startSynthAudio();
+            }
+          });
+      } else if (MUSIC_CONFIG.fallbackToSynth) {
+        startSynthAudio();
+      }
+    }
 
-      // 4. Open Cover Screen
-      const coverScreen = document.getElementById('cover-screen');
-      const floatingControls = document.getElementById('floating-controls');
+    document.getElementById('btn-play-pause').addEventListener('click', toggleAudioPlayback);
 
-      document.getElementById('open-invitation-btn').addEventListener('click', () => {
-        coverScreen.classList.add('opened');
-        floatingControls.classList.remove('opacity-0', 'pointer-events-none');
-        floatingControls.classList.add('opacity-100');
-        playMusic(true);
-      });
+    document.getElementById('btn-next-track').addEventListener('click', () => {
+      if (useRealMp3 && !mp3Failed) {
+        bgMusicEl.currentTime = 0;
+        updateAudioUI();
+        return;
+      }
+      currentTrackIndex = (currentTrackIndex + 1) % melodies.length;
+      noteStep = 0;
+      elapsedSeconds = 0;
+      if (isPlaying) startSynthAudio();
+      else updateAudioUI();
+    });
 
-      // 5. Lightweight Floating Petals (Only 6 petals, GPU-accelerated)
-      const petalsContainer = document.getElementById('petals-container');
-      const petalSvg = `<svg viewBox="0 0 20 20" fill="none" class="w-full h-full"><path d="M10 2C6 5 4 10 6 15C8 18 12 18 14 15C16 10 14 5 10 2Z" fill="#FFFDF9" stroke="#DFD4BE" stroke-width="0.8"/></svg>`;
-      for (let i = 0; i < 6; i++) {
-        const petal = document.createElement('div');
-        petal.className = 'petal';
-        petal.style.left = `${10 + i * 16}vw`;
-        petal.style.animationDuration = `${13 + (i % 3) * 3}s`;
-        petal.style.animationDelay = `-${i * 2.5}s`;
-        petal.style.width = '14px';
-        petal.style.height = '14px';
-        petal.innerHTML = petalSvg;
-        petalsContainer.appendChild(petal);
+    document.getElementById('btn-prev-track').addEventListener('click', () => {
+      if (useRealMp3 && !mp3Failed) {
+        bgMusicEl.currentTime = 0;
+        updateAudioUI();
+        return;
+      }
+      currentTrackIndex = (currentTrackIndex - 1 + melodies.length) % melodies.length;
+      noteStep = 0;
+      elapsedSeconds = 0;
+      if (isPlaying) startSynthAudio();
+      else updateAudioUI();
+    });
+
+    document.getElementById('audio-progress-track').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+
+      if (useRealMp3 && !mp3Failed && isFinite(bgMusicEl.duration) && bgMusicEl.duration > 0) {
+        bgMusicEl.currentTime = ratio * bgMusicEl.duration;
+      } else {
+        elapsedSeconds = Math.floor(ratio * synthTotalSeconds);
+      }
+      updateAudioUI();
+    });
+
+    /**
+     * 4. Live Countdown Timer Logic (Hari, Jam, Menit, Detik)
+     */
+    let countdownInterval = null;
+    function startCountdown(targetIso) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const targetTime = new Date(targetIso).getTime();
+
+      function tick() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTime - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    /**
+     * 5. Toast Notification Helper
+     */
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    /**
+     * 6. Apply Venue Configuration & Google Maps Modal Interactions
+     */
+    function applyVenueConfiguration() {
+      const displayVenueName = document.getElementById('display-venue-name');
+      const displayVenueAddress = document.getElementById('display-venue-address');
+      const modalVenueName = document.getElementById('modal-venue-name');
+      const modalVenueAddress = document.getElementById('modal-venue-address');
+      const externalLink = document.getElementById('link-external-gmaps');
+      const mapPreviewContainer = document.getElementById('modal-map-preview');
+
+      displayVenueName.textContent = VENUE_CONFIG.name;
+      modalVenueName.textContent = VENUE_CONFIG.name;
+
+      if (VENUE_CONFIG.address && VENUE_CONFIG.address.trim() !== "") {
+        displayVenueAddress.textContent = VENUE_CONFIG.address;
+        displayVenueAddress.classList.remove('hidden');
+        modalVenueAddress.textContent = VENUE_CONFIG.address;
+        modalVenueAddress.classList.remove('hidden');
+      } else {
+        displayVenueAddress.classList.add('hidden');
+        modalVenueAddress.classList.add('hidden');
       }
 
-      // 6. Countdown Timer (Pauses when browser tab is hidden)
-      const targetDate = new Date('2026-12-26T13:00:00+07:00').getTime();
-      const daysEl = document.getElementById('cd-days');
-      const hoursEl = document.getElementById('cd-hours');
-      const minsEl = document.getElementById('cd-minutes');
-      const secsEl = document.getElementById('cd-seconds');
-      const statusEl = document.getElementById('cd-status');
+      externalLink.href = VENUE_CONFIG.googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(VENUE_CONFIG.name)}`;
 
-      function updateCountdown() {
-        const diff = targetDate - Date.now();
-        if (diff <= 0) {
-          daysEl.textContent = '00';
-          hoursEl.textContent = '00';
-          minsEl.textContent = '00';
-          secsEl.textContent = '00';
-          statusEl.textContent = 'Alhamdulillah, acara syukuran sedang berlangsung / telah terlaksana.';
-          return;
-        }
-        daysEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-        hoursEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-        minsEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-        secsEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-        statusEl.textContent = 'Menuju Hari Bahagia • Sabtu, 26 Desember 2026';
+      if (VENUE_CONFIG.embedUrl && VENUE_CONFIG.embedUrl.trim() !== "") {
+        mapPreviewContainer.innerHTML = `
+          <iframe
+            src="${VENUE_CONFIG.embedUrl}"
+            class="w-full h-full border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        `;
+      }
+    }
+
+    const modalGmaps = document.getElementById('modal-gmaps');
+    document.getElementById('btn-open-gmaps').addEventListener('click', () => {
+      modalGmaps.classList.remove('hidden');
+      modalGmaps.classList.add('flex');
+    });
+
+    document.getElementById('btn-close-gmaps').addEventListener('click', () => {
+      modalGmaps.classList.add('hidden');
+      modalGmaps.classList.remove('flex');
+    });
+
+    modalGmaps.addEventListener('click', (e) => {
+      if (e.target === modalGmaps) {
+        modalGmaps.classList.add('hidden');
+        modalGmaps.classList.remove('flex');
+      }
+    });
+
+    /**
+     * 7. Inline Konfirmasi Kehadiran & Doa Restu Logic (Starts at 0 Ucapan)
+     */
+    const STORAGE_KEY = 'fauzi_sri_wishes_v1';
+    let wishesData = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) wishesData = JSON.parse(saved);
+    } catch (e) {
+      wishesData = [];
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderWishes() {
+      const container = document.getElementById('wishes-list-container');
+      const badge = document.getElementById('wishes-count-badge');
+      badge.textContent = `${wishesData.length} Ucapan`;
+
+      if (wishesData.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-[#D8CEB8] bg-[#FFFDF9]/70 px-5 py-7 text-center">
+            <p class="text-[12.5px] leading-relaxed text-[#7D7563]">
+              Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu untuk kedua mempelai.
+            </p>
+          </div>
+        `;
+        return;
       }
 
-      updateCountdown();
-      let countdownInterval = setInterval(updateCountdown, 1000);
+      container.innerHTML = wishesData.map(item => `
+        <div class="rounded-2xl bg-[#FFFDF9] border border-[#E6DEC8] p-3.5 shadow-2xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] font-bold text-[#3B4232]">${escapeHtml(item.name)}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${
+              item.status === 'InsyaAllah Hadir'
+                ? 'bg-[#5D6B52]/15 text-[#4E5B44]'
+                : 'bg-[#EFE8D5] text-[#6E6346]'
+            }">
+              ${escapeHtml(item.status)}
+            </span>
+          </div>
+          <p class="text-[12.5px] text-[#4C4742] mt-1.5 leading-relaxed">${escapeHtml(item.message)}</p>
+        </div>
+      `).join('');
+    }
 
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          clearInterval(countdownInterval);
-          document.body.classList.add('paused-anim');
-        } else {
-          updateCountdown();
-          countdownInterval = setInterval(updateCountdown, 1000);
-          document.body.classList.remove('paused-anim');
-        }
-      });
+    document.getElementById('inline-rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('rsvp-name');
+      const statusInput = document.getElementById('rsvp-status');
+      const msgInput = document.getElementById('rsvp-message');
 
-      // 7. Save Calendar (.ics) & Copy Address
-      document.getElementById('save-calendar-btn').addEventListener('click', () => {
-        try {
-          const ics = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Syukuran Pernikahan//Fauzi & Sri Apriani//ID',
-            'BEGIN:VEVENT',
-            'UID:syukuran-fauzi-sri-20261226@undangan.id',
-            'DTSTAMP:20261216T120000Z',
-            'DTSTART:20261226T060000Z',
-            'DTEND:20261226T100000Z',
-            'SUMMARY:Syukuran Pernikahan Fauzi & Sri Apriani, S.Sos',
-            'DESCRIPTION:Syukuran Pernikahan Fauzi dan Sri Apriani, S.Sos di Rumah Mempelai Perempuan.',
-            'LOCATION:Kp Pareang RT 01 RW 08, Desa Cijengkol, Kecamatan Caringin, Kabupaten Sukabumi',
-            'END:VEVENT',
-            'END:VCALENDAR'
-          ].join('\r\n');
+      const name = nameInput.value.trim();
+      const status = statusInput.value;
+      const message = msgInput.value.trim();
 
-          const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'Syukuran-Pernikahan-Fauzi-Sri-Apriani.ics';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('Jadwal acara diunduh ke kalender');
-        } catch (e) {
-          showToast('Gagal mengunduh jadwal kalender');
-        }
-      });
+      if (!name || !message) return;
 
-      document.getElementById('copy-address-btn').addEventListener('click', () => {
-        const addressText = 'Kp Pareang RT 01 RW 08, Desa Cijengkol, Kecamatan Caringin, Kabupaten Sukabumi';
-        const tempInput = document.createElement('textarea');
-        tempInput.value = addressText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        try {
-          document.execCommand('copy');
-          showToast('Alamat acara berhasil disalin');
-        } catch (e) {
-          showToast('Gagal menyalin alamat');
-        }
-        document.body.removeChild(tempInput);
-      });
-
-      // 8. Clean RSVP & Guestbook (Starts empty, no sample messages)
-      const storageKey = 'syukuran_fauzi_sri_wishes_clean_v1';
-      const defaultWishes = [];
-
-      function loadWishes() {
-        try {
-          const saved = localStorage.getItem(storageKey);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) return parsed;
-          }
-        } catch (e) {}
-        return defaultWishes;
-      }
-
-      function saveWishes(list) {
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(list));
-        } catch (e) {}
-      }
-
-      function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str;
-        return div.innerHTML;
-      }
-
-      function renderWishes() {
-        const wishes = loadWishes();
-        const listEl = document.getElementById('wishes-list');
-        document.getElementById('wishes-count').textContent = `${wishes.length} Ucapan`;
-
-        if (wishes.length === 0) {
-          listEl.innerHTML = `
-            <div class="text-center py-6 px-4 bg-white/70 border border-dashed border-gold-400/45 rounded-xl">
-              <p class="text-xs text-charcoal/60">Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu untuk kedua mempelai.</p>
-            </div>
-          `;
-          return;
-        }
-
-        listEl.innerHTML = wishes.map((item) => {
-          let badgeClass = 'bg-sage-500/15 text-sage-700 border-sage-500/30';
-          if (item.status === 'Berhalangan') badgeClass = 'bg-amber-500/15 text-amber-800 border-amber-500/30';
-          else if (item.status === 'Masih Ragu') badgeClass = 'bg-gold-400/20 text-gold-700 border-gold-400/40';
-
-          return `
-            <div class="bg-white border border-gold-400/35 rounded-xl p-3.5">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <h4 class="font-semibold text-xs sm:text-sm text-charcoal truncate">${escapeHtml(item.name)}</h4>
-                <span class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full border ${badgeClass}">${escapeHtml(item.status)}</span>
-              </div>
-              <p class="text-xs text-charcoal/85 leading-relaxed">${escapeHtml(item.message)}</p>
-              <span class="block text-[10px] text-charcoal/45 mt-1.5">${escapeHtml(item.time)}</span>
-            </div>
-          `;
-        }).join('');
-      }
+      wishesData.unshift({ name, status, message });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(wishesData));
+      } catch (err) {}
 
       renderWishes();
+      e.target.reset();
+      showToast("Terima kasih atas ucapan & doa restunya!");
+    });
 
-      document.getElementById('rsvp-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameInput = document.getElementById('guest-name-input');
-        const statusSelect = document.getElementById('attendance-select');
-        const msgInput = document.getElementById('wish-message-input');
+    // Inject generated botanical & tropical SVGs & initialize page
+    document.addEventListener('DOMContentLoaded', () => {
+      const sideFloral = createFloralBouquetSVG('side');
+      const headerFloral = createFloralBouquetSVG('header');
+      const tropicalSVG = createTropicalDividerSVG();
 
-        const name = nameInput.value.trim();
-        const message = msgInput.value.trim();
-        if (!name || !message) return;
+      document.getElementById('hero-floral-left').innerHTML = sideFloral;
+      document.getElementById('hero-floral-right').innerHTML = sideFloral;
+      document.getElementById('details-floral-left').innerHTML = sideFloral;
+      document.getElementById('details-floral-right').innerHTML = sideFloral;
 
-        const wishes = loadWishes();
-        wishes.unshift({
-          name,
-          status: statusSelect.value,
-          message,
-          time: 'Baru saja'
-        });
+      document.getElementById('gb-floral-left').innerHTML = headerFloral;
+      document.getElementById('gb-floral-right').innerHTML = headerFloral;
 
-        saveWishes(wishes);
-        renderWishes();
-        msgInput.value = '';
-        showToast('Terima kasih! Ucapan & doa restu telah terkirim');
-      });
+      document.getElementById('tropical-divider-top').innerHTML = tropicalSVG;
 
-      // 9. One-time IntersectionObserver for smooth scroll reveals
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
+      // Apply Location & Audio Config
+      applyVenueConfiguration();
+      updateAudioUI();
+
+      // Initialize Scroll Reveal Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.12 });
 
-      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Initialize Countdown Timer to 26 Desember 2026 13:00 WIB
+      startCountdown('2026-12-26T13:00:00+07:00');
+
+      // Initialize Wishes
+      renderWishes();
     });
   </script>
 </body>
