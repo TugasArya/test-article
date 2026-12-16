@@ -83,51 +83,130 @@
       mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.65) 10%, #000 22%, #000 78%, rgba(0,0,0,0.5) 91%, transparent 100%);
     }
 
-    /* Animations */
+    /* Cinematic Slow Ambient & Entrance Animations */
+    @keyframes curtainUnveilLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-26px) scaleX(1.06) rotate(-1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scaleX(1) rotate(0deg);
+      }
+    }
+
+    @keyframes curtainUnveilRight {
+      0% {
+        opacity: 0;
+        transform: translateX(26px) scaleX(1.06) rotate(1.5deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) scaleX(1) rotate(0deg);
+      }
+    }
+
     @keyframes gentleSway {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(0.8deg) translateY(2px); }
+      50% { transform: rotate(0.95deg) translateY(3px); }
     }
 
     @keyframes gentleSwayReverse {
       0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(-0.8deg) translateY(2px); }
+      50% { transform: rotate(-0.95deg) translateY(3px); }
+    }
+
+    @keyframes floralBreeze {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(1.6deg) translateY(-3px); }
     }
 
     @keyframes floatBird {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(3px, -3px); }
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(6px, -5px); }
+    }
+
+    @keyframes coupleBreath {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.006); }
+    }
+
+    @keyframes waterGlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(6px); }
     }
 
     .curtain-left-anim {
       transform-origin: top left;
-      animation: gentleSway 7s ease-in-out infinite;
+      animation:
+        curtainUnveilLeft 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        gentleSway 15s ease-in-out 2.8s infinite;
     }
 
     .curtain-right-anim {
       transform-origin: top right;
-      animation: gentleSwayReverse 7s ease-in-out infinite;
+      animation:
+        curtainUnveilRight 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        gentleSwayReverse 15s ease-in-out 2.8s infinite;
+    }
+
+    .floral-sway-anim {
+      transform-origin: top left;
+      animation: floralBreeze 12s ease-in-out infinite;
     }
 
     .bird-anim {
-      animation: floatBird 4s ease-in-out infinite;
+      animation: floatBird 10s ease-in-out infinite;
     }
 
-    /* Scroll reveal states */
+    .couple-breath-anim {
+      transform-origin: bottom center;
+      animation: coupleBreath 9s ease-in-out infinite;
+    }
+
+    .water-glide-anim {
+      animation: waterGlide 14s ease-in-out infinite;
+    }
+
+    /* Cinematic Slow Scroll Reveal States */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(30px) scale(0.985);
+      transition:
+        opacity 2.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.3s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    .reveal.visible {
+    .reveal-hero-title {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition:
+        opacity 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+        transform 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+      will-change: opacity, transform;
+    }
+
+    .reveal-hero-scene {
+      opacity: 0;
+      transform: translateY(34px) scale(0.975);
+      transition:
+        opacity 2.6s cubic-bezier(0.22, 1, 0.36, 1) 0.95s,
+        transform 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible,
+    .reveal-hero-title.visible,
+    .reveal-hero-scene.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
-    .reveal-delay-1 { transition-delay: 0.12s; }
-    .reveal-delay-2 { transition-delay: 0.24s; }
-    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-1 { transition-delay: 0.32s; }
+    .reveal-delay-2 { transition-delay: 0.64s; }
+    .reveal-delay-3 { transition-delay: 0.96s; }
+    .reveal-delay-4 { transition-delay: 1.25s; }
 
     /* Custom scrollbar inside mobile container */
     ::-webkit-scrollbar {
@@ -149,7 +228,7 @@
        Letakkan file MP3 Anda di folder yang sama dengan index.html lalu ubah
        nama file di src="lagu-pernikahan.mp3" atau atur di MUSIC_CONFIG di bawah.
        ========================================================================= -->
-  <audio id="bgMusic" src="music.mpeg" loop preload="auto"></audio>
+  <audio id="bgMusic" src="lagu-pernikahan.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Main Mobile Invitation Container -->
   <main id="invitation-container" class="paper-canvas relative w-full max-w-[460px] min-h-screen shadow-[0_20px_60px_rgba(74,69,64,0.14)] overflow-hidden">
@@ -209,14 +288,14 @@
 
       <!-- Side Floral Arrangements (Left & Right Tie-backs) -->
       <div class="pointer-events-none absolute top-[175px] left-0 z-30 w-24">
-        <div id="hero-floral-left"></div>
+        <div id="hero-floral-left" class="floral-sway-anim"></div>
       </div>
       <div class="pointer-events-none absolute top-[175px] right-0 z-30 w-24 scale-x-[-1]">
-        <div id="hero-floral-right"></div>
+        <div id="hero-floral-right" class="floral-sway-anim"></div>
       </div>
 
       <!-- Hero Title Text -->
-      <div class="relative z-30 text-center mt-2 px-6 reveal">
+      <div class="relative z-30 text-center mt-2 px-6 reveal-hero-title">
         <p class="font-serif-title text-[21px] tracking-wide text-[#5C554E] font-semibold">
           Syukuran Pernikahan
         </p>
@@ -226,7 +305,7 @@
       </div>
 
       <!-- Scenic Watercolor Mountain + Illustrated Couple -->
-      <div class="relative z-10 w-full mt-4 flex flex-col items-center reveal reveal-delay-1">
+      <div class="relative z-10 w-full mt-4 flex flex-col items-center reveal-hero-scene">
         <svg class="w-full h-auto block" viewBox="0 0 460 395" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="mountainMain" x1="230" y1="55" x2="230" y2="275" gradientUnits="userSpaceOnUse">
@@ -279,7 +358,7 @@
           <ellipse cx="228" cy="355" rx="88" ry="10" fill="#8C996E" opacity="0.22"/>
 
           <!-- ==================== ILLUSTRATED GROOM & BRIDE ==================== -->
-          <g transform="translate(132, 95)">
+          <g transform="translate(132, 95)" class="couple-breath-anim">
             <!-- GROOM (FAUZI) -->
             <g id="groom-figure">
               <!-- Trousers -->
@@ -400,7 +479,7 @@
     <section class="relative px-7 pt-2 pb-6 flex flex-col items-center">
       
       <!-- Sage Green Audio Player Card -->
-      <div class="w-full max-w-[345px] bg-sage rounded-2xl p-3.5 shadow-[0_10px_25px_rgba(136,152,93,0.28)] text-white flex flex-col gap-2.5 reveal">
+      <div class="w-full max-w-[345px] bg-[#99A882] rounded-2xl p-3.5 shadow-[0_10px_25px_rgba(136,152,93,0.28)] text-white flex flex-col gap-2.5 reveal">
         <div class="flex items-center gap-3.5">
           <!-- Couple Thumbnail Box -->
           <div class="w-16 h-16 rounded-xl bg-[#FAF8F4] flex-shrink-0 overflow-hidden border border-white/40 flex items-end justify-center relative shadow-inner">
@@ -618,8 +697,12 @@
       </div>
 
       <!-- Side Florals on Details Curtains -->
-      <div class="pointer-events-none absolute top-[175px] left-0 z-10 w-20" id="details-floral-left"></div>
-      <div class="pointer-events-none absolute top-[175px] right-0 z-10 w-20 scale-x-[-1]" id="details-floral-right"></div>
+      <div class="pointer-events-none absolute top-[175px] left-0 z-10 w-20">
+        <div id="details-floral-left" class="floral-sway-anim"></div>
+      </div>
+      <div class="pointer-events-none absolute top-[175px] right-0 z-10 w-20 scale-x-[-1]">
+        <div id="details-floral-right" class="floral-sway-anim"></div>
+      </div>
 
       <!-- Details Content -->
       <div class="relative z-20 flex flex-col items-center w-full">
@@ -652,7 +735,7 @@
             <!-- Diisi otomatis dari VENUE_CONFIG.address -->
           </p>
           <div class="mt-3 flex items-center justify-center gap-2.5">
-            <button id="btn-open-gmaps" type="button" class="px-9 py-1.5 rounded-full border border-[#8D857B] bg-white/85 hover:bg-sage hover:text-white hover:border-sage text-[13px] font-medium text-[#5A534C] transition shadow-sm active:scale-95">
+            <button id="btn-open-gmaps" type="button" class="px-9 py-1.5 rounded-full border border-[#8D857B] bg-white/85 hover:bg-sage hover:text-white hover:border-sage text-[13px] font-medium text-[#5A534C] transition duration-500 shadow-sm active:scale-95">
               Gmaps
             </button>
           </div>
@@ -683,7 +766,7 @@
           </div>
 
           <!-- Wedding Day Note Underneath Countdown -->
-          <p class="mt-4 text-[12.5px] leading-[1.65] text-[#4C4742] font-medium bg-white/85 border border-[#EAE2D3] rounded-2xl px-4 py-3 shadow-xs">
+          <p class="mt-4 text-[12.5px] leading-[1.65] text-[#4C4742] font-medium bg-white/85 border border-[#EAE2D3] rounded-2xl px-4 py-3 shadow-xs reveal reveal-delay-4">
             Syukuran ini dilaksanakan untuk menuju hari bahagia pernikahan kami pada <span class="font-bold text-[#3A3530]">Senin, 28 Desember 2026</span>.
           </p>
         </div>
@@ -796,8 +879,6 @@
         <div class="absolute bottom-7 left-6 z-20 text-left pointer-events-none">
           <p class="font-script-main text-[34px] leading-[1.02] text-sage font-bold drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
             See You<br/>
-            at Our<br/>
-            Wedding Day
           </p>
         </div>
 
@@ -821,7 +902,7 @@
           <path d="M0 265 Q180 248 460 272 L460 320 L0 320 Z" fill="#BDD090" opacity="0.7"/>
 
           <!-- Couple Standing on Right Side -->
-          <g transform="translate(212, 65) scale(0.95)">
+          <g transform="translate(212, 65) scale(0.95)" class="couple-breath-anim">
             <!-- Groom -->
             <g>
               <rect x="26" y="176" width="21" height="72" rx="4" fill="#F8F6F1" stroke="#E4DFD5" stroke-width="1"/>
@@ -1049,8 +1130,10 @@
           </g>
 
           <path d="M0 105 L460 105 L460 146 Q340 156 220 144 Q100 134 0 148 Z" fill="url(#oceanWater)"/>
-          <path d="M35 122 Q125 117 215 123" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
-          <path d="M245 130 Q340 125 425 131" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+          <g class="water-glide-anim">
+            <path d="M35 122 Q125 117 215 123" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+            <path d="M245 130 Q340 125 425 131" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+          </g>
           <path d="M15 144 Q130 132 250 142 Q360 150 460 141" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.8"/>
 
           <path d="M0 145 Q130 133 250 143 Q360 151 460 142 L460 205 L0 205 Z" fill="url(#sandSeamlessFade)"/>
@@ -1104,6 +1187,7 @@
 
     let audioCtx = null;
     let isPlaying = false;
+    let userManuallyPaused = false;
     let melodyTimer = null;
     let progressTimer = null;
     let elapsedSeconds = 0;
@@ -1112,19 +1196,19 @@
     const melodies = [
       {
         title: MUSIC_CONFIG.title,
-        tempo: 680,
+        tempo: 880,
         wave: 'sine',
         notes: [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66, 349.23, 440.00, 523.25, 493.88, 392.00, 329.63, 293.66]
       },
       {
         title: "Kasih Abadi",
-        tempo: 760,
+        tempo: 960,
         wave: 'triangle',
         notes: [329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63, 261.63, 329.63, 392.00, 440.00, 392.00, 349.23, 329.63, 293.66]
       },
       {
         title: "Sakinah Mawaddah",
-        tempo: 620,
+        tempo: 840,
         wave: 'sine',
         notes: [392.00, 440.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00, 329.63, 392.00, 440.00, 493.88, 440.00, 392.00, 349.23, 329.63]
       }
@@ -1188,8 +1272,8 @@
     bgMusicEl.addEventListener('error', () => {
       useRealMp3 = false;
       mp3Failed = true;
-      if (isPlaying && MUSIC_CONFIG.fallbackToSynth) {
-        startSynthAudio();
+      if (!userManuallyPaused && MUSIC_CONFIG.fallbackToSynth) {
+        attemptAutoPlayMusic(true);
       }
     });
 
@@ -1201,6 +1285,8 @@
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
+        if (audioCtx.state !== 'running') return false;
+
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1209,15 +1295,18 @@
         osc.frequency.setValueAtTime(freq, now);
 
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
 
         osc.connect(gain);
         gain.connect(audioCtx.destination);
 
         osc.start(now);
-        osc.stop(now + 1.4);
-      } catch (e) {}
+        osc.stop(now + 1.9);
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function stopAllAudioTimers() {
@@ -1246,14 +1335,72 @@
       }, 1000);
     }
 
+    /**
+     * Automatically starts background music on visit, with a seamless
+     * first-interaction fallback if browser autoplay policy holds audio.
+     */
+    function attemptAutoPlayMusic(fromInteraction = false) {
+      if (userManuallyPaused || isPlaying) return;
+
+      if (!mp3Failed && bgMusicEl.getAttribute('src')) {
+        bgMusicEl.play()
+          .then(() => {
+            useRealMp3 = true;
+            isPlaying = true;
+            updateAudioUI();
+            removeAutoPlayUnlockListeners();
+          })
+          .catch(() => {
+            if (fromInteraction && MUSIC_CONFIG.fallbackToSynth) {
+              useRealMp3 = false;
+              startSynthAudio();
+              removeAutoPlayUnlockListeners();
+            }
+          });
+      } else if (MUSIC_CONFIG.fallbackToSynth) {
+        if (!audioCtx) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          } catch (e) {}
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (audioCtx && audioCtx.state === 'running') {
+          startSynthAudio();
+          removeAutoPlayUnlockListeners();
+        }
+      }
+    }
+
+    function onFirstUserGesture() {
+      attemptAutoPlayMusic(true);
+    }
+
+    function attachAutoPlayUnlockListeners() {
+      ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, onFirstUserGesture, { passive: true });
+      });
+    }
+
+    function removeAutoPlayUnlockListeners() {
+      ['pointerdown', 'touchstart', 'click', 'keydown', 'scroll'].forEach(evt => {
+        window.removeEventListener(evt, onFirstUserGesture);
+      });
+    }
+
     function toggleAudioPlayback() {
       if (isPlaying) {
+        userManuallyPaused = true;
         isPlaying = false;
         bgMusicEl.pause();
         stopAllAudioTimers();
         updateAudioUI();
         return;
       }
+
+      userManuallyPaused = false;
+      removeAutoPlayUnlockListeners();
 
       if (!mp3Failed && bgMusicEl.getAttribute('src')) {
         bgMusicEl.play()
@@ -1506,14 +1653,27 @@
       applyVenueConfiguration();
       updateAudioUI();
 
-      // Initialize Scroll Reveal Observer
+      // Automatically start music on visit + unlock on first interaction if blocked
+      attachAutoPlayUnlockListeners();
+      attemptAutoPlayMusic(false);
+
+      // Trigger Hero cinematic entrance smoothly on load
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.querySelectorAll('.reveal-hero-title, .reveal-hero-scene').forEach(el => {
+            el.classList.add('visible');
+          });
+        }, 120);
+      });
+
+      // Initialize Slow Cinematic Scroll Reveal Observer
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08, rootMargin: '0px 0px -25px 0px' });
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
@@ -1522,6 +1682,10 @@
 
       // Initialize Wishes
       renderWishes();
+    });
+
+    window.addEventListener('load', () => {
+      attemptAutoPlayMusic(false);
     });
   </script>
 </body>
