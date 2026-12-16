@@ -1,319 +1,1136 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tugas UTS Kenusaputraan - Mewujudkan Nilai Amor Concervis</title>
-    <style>
-        /* CSS RESET & VARIABLES */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syukuran Pernikahan — Fauzi & Sri Apriani, S.Sos</title>
 
-        :root {
-            --primary-maroon: #6c1d45; 
-            --dark-maroon: #541434;
-            --light-bg: #f8fafc;        
-            --text-dark: #1a202c;       
-            --text-muted: #4a5568;      
-            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-        body {
-            font-family: var(--font-stack);
-            color: var(--text-dark);
-            line-height: 1.8;
-            background-color: #ffffff;
-        }
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans & Amiri (for Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        /* HEADER / NAVIGATION BAR */
-        header {
-            background-color: var(--primary-maroon);
-            color: #ffffff;
-            padding: 1.2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 4px solid var(--dark-maroon);
-        }
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem; /* Jarak antara gambar logo dan teks nama kampus */
-        }
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#F8F3E9',
+              200: '#EFE6D5',
+            },
+            gold: {
+              300: '#DFC99B',
+              400: '#C8AD76',
+              500: '#B09257',
+              600: '#94773F',
+              700: '#765D2E',
+            },
+            sage: {
+              400: '#8C9B7E',
+              500: '#6E7C63',
+              600: '#55614B',
+              700: '#3F4A37',
+            },
+            charcoal: '#3E3B35',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
 
-        .campus-logo {
-            height: 100px; /* Mengatur tinggi logo agar pas dengan bar navigasi */
-            width: auto;
-            object-fit: contain;
-        }
-        .logo-text {
-            font-weight: bold;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-        }
+  <style>
+    /* Subtle cream linen/paper texture background */
+    body {
+      background-color: #F6F0E4;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.75) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, rgba(176, 146, 87, 0.025) 0px, rgba(176, 146, 87, 0.025) 1px, transparent 1px, transparent 6px);
+      color: #3E3B35;
+      overflow-x: hidden;
+    }
 
-        nav a {
-            color: #ffffff;
-            text-decoration: none;
-            margin-left: 1.5rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
+    /* Islamic / Javanese inspired ogee arch top card */
+    .arch-card {
+      position: relative;
+      background: linear-gradient(180deg, #FDFBF7 0%, #FAF5EC 50%, #FDFBF7 100%);
+      box-shadow:
+        0 20px 55px -12px rgba(95, 76, 40, 0.16),
+        0 4px 18px -4px rgba(95, 76, 40, 0.08),
+        inset 0 0 0 1px rgba(191, 162, 107, 0.35);
+    }
 
-        /* BREADCRUMB */
-        .breadcrumb {
-            padding: 1rem 5%;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background-color: #f7fafc;
-            border-bottom: 1px solid #e2e8f0;
-        }
+    /* Gold shimmer gradient text */
+    .gold-shimmer {
+      background: linear-gradient(135deg, #8B6E37 0%, #C5A668 45%, #8D7039 75%, #B8995C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .breadcrumb a {
-            color: var(--primary-maroon);
-            text-decoration: none;
-        }
+    /* Floating white rose petals animation */
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(-40px) translateX(0px) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(45vh) translateX(22px) rotate(160deg) scale(1);
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(-18px) rotate(320deg) scale(0.85);
+        opacity: 0;
+      }
+    }
 
-        /* MAIN ARTICLE WRAPPER */
-        .article-container {
-            max-width: 800px; 
-            margin: 3rem auto;
-            padding: 0 1.5rem;
-        }
+    .petal {
+      position: fixed;
+      top: -30px;
+      pointer-events: none;
+      z-index: 25;
+      animation: floatPetal linear infinite;
+      filter: drop-shadow(0 3px 6px rgba(130, 110, 75, 0.15));
+    }
 
-        /* BLOK JUDUL UTAMA */
-        .article-header {
-            margin-bottom: 2rem;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 1.5rem;
-        }
+    /* Reveal on scroll transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        .article-header h1 {
-            font-size: 2.4rem;
-            color: #111827;
-            font-family: 'Georgia', serif;
-            line-height: 1.4;
-        }
+    /* Custom subtle scrollbar for wishes list */
+    .wishes-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .wishes-scroll::-webkit-scrollbar-track {
+      background: rgba(176, 146, 87, 0.08);
+      border-radius: 9999px;
+    }
+    .wishes-scroll::-webkit-scrollbar-thumb {
+      background: rgba(176, 146, 87, 0.4);
+      border-radius: 9999px;
+    }
 
-        /* BLOK KOLOM PROFIL TERPISAH (AUTHOR CARD) */
-        .profile-container {
-            display: flex;
-            align-items: center;
-            background-color: var(--light-bg);
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 3rem;
-            gap: 1.5rem;
-        }
+    /* Cover curtain transition */
+    #cover-screen {
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
+    }
+    #cover-screen.opened {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
 
-        .profile-avatar-box {
-            flex-shrink: 0;
-        }
-
-        .profile-img {
-            width: 95px;
-            height: 95px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--primary-maroon);
-            background-color: #e2e8f0;
-        }
-
-        .profile-info {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .profile-info .name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary-maroon);
-            margin-bottom: 0.2rem;
-        }
-
-        .profile-info .meta-item {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
-
-        .profile-info .meta-label {
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        /* ARTICLE BODY CONTENT */
-        .article-body h2 {
-            font-family: 'Georgia', serif;
-            color: var(--primary-maroon);
-            font-size: 1.6rem;
-            margin: 2.5rem 0 0.85rem 0;
-        }
-
-        .article-body p {
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            text-align: justify;
-        }
-
-        /* MANDATORY OUTBOUND LINK BLOCKQUOTE */
-        .trilogy-quote-box {
-            background-color: var(--light-bg);
-            border-left: 5px solid var(--primary-maroon);
-            padding: 1.5rem;
-            margin: 2rem 0;
-            font-style: italic;
-        }
-
-        .trilogy-quote-box a {
-            color: var(--primary-maroon);
-            text-decoration: underline;
-            font-weight: bold;
-        }
-
-        /* DOCUMENTATION IMAGE BOXES */
-        .documentation-container {
-            margin: 2.5rem 0;
-            text-align: center;
-        }
-
-        .documentation-image {
-            width: 100%;
-            max-width: 650px;
-            max-height: 450px;
-            object-fit: cover;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .image-caption {
-            margin-top: 0.75rem;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        /* RESPONSIVE DESIGN */
-        @media (max-width: 768px) {
-            .article-header h1 {
-                font-size: 1.9rem;
-            }
-            .profile-container {
-                flex-direction: column;
-                text-align: center;
-                padding: 1.5rem 1rem;
-            }
-            header {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-            nav a {
-                margin: 0 0.5rem;
-            }
-        }
-    </style>
+    /* Slow gentle botanical sway */
+    @keyframes swayBotanical {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(1.8deg) scale(1.015); }
+    }
+    .botanical-sway {
+      transform-origin: top left;
+      animation: swayBotanical 7s ease-in-out infinite;
+    }
+    .botanical-sway-br {
+      transform-origin: bottom right;
+      animation: swayBotanical 8s ease-in-out infinite reverse;
+    }
+  </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-gold-300/40 selection:text-charcoal">
 
-    <header>
-        <div class="logo-container">
-            <img src="kampus.png" alt="Logo Universitas Nusa Putra" class="campus-logo">
-            <div class="logo-text">UNIVERSITAS NUSA PUTRA</div>
-        </div>
-        <nav>
-            <a href="#">Home</a>
-            <a href="https://nusaputra.ac.id" target="_blank">Web Kampus</a>
-        </nav>
-    </header>
+  <!-- Floating White Petals Container -->
+  <div id="petals-container" aria-hidden="true"></div>
 
-    <div class="breadcrumb">
-        <a href="#">Home</a> &raquo; <a href="#">Tugas UTS</a> &raquo; Kenusaputraan
+  <!-- Toast Notification Banner (replaces alert) -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
+    <div class="bg-charcoal/95 text-ivory-50 px-5 py-3 rounded-full shadow-xl border border-gold-400/50 flex items-center gap-2.5 text-xs sm:text-sm font-medium backdrop-blur-md">
+      <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- Floating Music Control & Quick Nav Pill (Visible after opening) -->
+  <div id="floating-controls" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-700">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Putar atau Jeda Musik Latar"
+      class="w-12 h-12 rounded-full bg-ivory-50/95 border border-gold-400/70 shadow-lg flex items-center justify-center text-gold-600 hover:bg-gold-500 hover:text-white transition-all active:scale-95 backdrop-blur-sm"
+      title="Musik Latar"
+    >
+      <!-- Playing Icon -->
+      <svg id="icon-music-on" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+      </svg>
+      <!-- Muted Icon -->
+      <svg id="icon-music-off" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="18" cy="16" r="3"/>
+        <line x1="3" y1="3" x2="21" y2="21" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       1. OPENING COVER / ENVELOPE SCREEN
+  ====================================================================== -->
+  <section id="cover-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#F4EDE0]">
+    <!-- Subtle radial glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,253,249,0.95)_0%,_rgba(238,228,209,0.92)_100%)]"></div>
+
+    <!-- Top-Left Floral SVG -->
+    <div class="absolute top-0 left-0 w-44 sm:w-64 pointer-events-none botanical-sway opacity-95">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <!-- Sage Leaves -->
+        <path d="M10 140 C35 120, 70 115, 95 130 C70 145, 35 150, 10 140 Z" fill="#7D8C70" opacity="0.85"/>
+        <path d="M45 185 C55 155, 80 135, 105 140 C95 165, 70 185, 45 185 Z" fill="#68775C" opacity="0.8"/>
+        <path d="M135 20 C120 48, 122 80, 138 100 C150 78, 152 45, 135 20 Z" fill="#7D8C70" opacity="0.85"/>
+        <path d="M180 45 C155 58, 138 80, 142 102 C164 95, 182 72, 180 45 Z" fill="#92A184" opacity="0.75"/>
+        <path d="M25 90 Q85 85 130 40" stroke="#8A7348" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+        <path d="M20 120 Q70 125 95 165" stroke="#8A7348" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+        <!-- White Peony / Rose 1 (Main) -->
+        <g transform="translate(72, 68)">
+          <circle cx="0" cy="0" r="36" fill="#F4EFE6"/>
+          <path d="M-28 -10 C-32 -30, -8 -38, 0 -22 C8 -38, 32 -30, 28 -10 C40 2, 26 28, 8 24 C0 38, -24 30, -22 12 C-38 8, -36 -12, -28 -10 Z" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1"/>
+          <path d="M-18 -6 C-20 -20, -4 -24, 0 -13 C4 -24, 20 -20, 18 -6 C25 2, 16 18, 5 15 C0 24, -15 19, -14 8 C-24 5, -22 -8, -18 -6 Z" fill="#FCF9F2" stroke="#DFD4BC" stroke-width="0.9"/>
+          <circle cx="0" cy="0" r="7" fill="#E8D7B0"/>
+          <circle cx="-2" cy="-2" r="2.5" fill="#C4A464"/>
+          <circle cx="3" cy="1" r="2" fill="#C4A464"/>
+        </g>
+        <!-- White Blossom 2 -->
+        <g transform="translate(28, 108) scale(0.72)">
+          <circle cx="0" cy="0" r="32" fill="#F6F1E7"/>
+          <path d="M-24 -8 C-28 -26, -6 -32, 0 -18 C6 -32, 28 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -20 26, -18 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFFFF" stroke="#E4DCC7" stroke-width="1"/>
+          <circle cx="0" cy="0" r="6" fill="#DFC99B"/>
+        </g>
+        <!-- White Blossom 3 -->
+        <g transform="translate(122, 32) scale(0.62)">
+          <circle cx="0" cy="0" r="30" fill="#F6F1E7"/>
+          <path d="M-22 -8 C-26 -24, -6 -30, 0 -16 C6 -30, 26 -24, 22 -8 C32 2, 20 22, 6 18 C0 30, -18 24, -16 10 C-30 6, -28 -10, -22 -8 Z" fill="#FFFFFF" stroke="#E4DCC7" stroke-width="1"/>
+          <circle cx="0" cy="0" r="5.5" fill="#DFC99B"/>
+        </g>
+        <!-- Small Gold Berries -->
+        <circle cx="106" cy="96" r="3" fill="#C8AD76"/>
+        <circle cx="114" cy="103" r="2.2" fill="#B09257"/>
+        <circle cx="52" cy="145" r="2.8" fill="#C8AD76"/>
+      </svg>
     </div>
 
-    <main class="article-container">
-        
-        <header class="article-header">
-            <h1>Mewujudkan Nilai Amor Concervis: Sosialisasi Edukatif Bahaya Game Online di Kalangan Anak-Anak</h1>
-        </header>
-            
-        <div class="profile-container">
-            <div class="profile-avatar-box">
-                <img src="profile.jpg" alt="Foto Profil Arya" class="profile-img">
-            </div>
-            <div class="profile-info">
-                <div class="name">Arya</div>
-                <div class="meta-item"><span class="meta-label">NIM:</span> 20250040045</div>
-                <div class="meta-item"><span class="meta-label">Program Studi:</span> Teknik Informatika</div>
-                <div class="meta-item"><span class="meta-label">Mata Kuliah:</span> Kenusaputraan</div>
-            </div>
+    <!-- Bottom-Right Floral SVG -->
+    <div class="absolute bottom-0 right-0 w-44 sm:w-64 pointer-events-none botanical-sway-br opacity-95 rotate-180">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+        <path d="M10 140 C35 120, 70 115, 95 130 C70 145, 35 150, 10 140 Z" fill="#7D8C70" opacity="0.85"/>
+        <path d="M45 185 C55 155, 80 135, 105 140 C95 165, 70 185, 45 185 Z" fill="#68775C" opacity="0.8"/>
+        <path d="M135 20 C120 48, 122 80, 138 100 C150 78, 152 45, 135 20 Z" fill="#7D8C70" opacity="0.85"/>
+        <g transform="translate(72, 68)">
+          <circle cx="0" cy="0" r="36" fill="#F4EFE6"/>
+          <path d="M-28 -10 C-32 -30, -8 -38, 0 -22 C8 -38, 32 -30, 28 -10 C40 2, 26 28, 8 24 C0 38, -24 30, -22 12 C-38 8, -36 -12, -28 -10 Z" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="1"/>
+          <path d="M-18 -6 C-20 -20, -4 -24, 0 -13 C4 -24, 20 -20, 18 -6 C25 2, 16 18, 5 15 C0 24, -15 19, -14 8 C-24 5, -22 -8, -18 -6 Z" fill="#FCF9F2" stroke="#DFD4BC" stroke-width="0.9"/>
+          <circle cx="0" cy="0" r="7" fill="#E8D7B0"/>
+        </g>
+        <g transform="translate(28, 108) scale(0.72)">
+          <circle cx="0" cy="0" r="32" fill="#F6F1E7"/>
+          <path d="M-24 -8 C-28 -26, -6 -32, 0 -18 C6 -32, 28 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -20 26, -18 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFFFF" stroke="#E4DCC7" stroke-width="1"/>
+          <circle cx="0" cy="0" r="6" fill="#DFC99B"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Cover Center Arch Frame -->
+    <div class="relative z-10 w-full max-w-md mx-auto">
+      <div class="arch-card rounded-t-[160px] sm:rounded-t-[190px] rounded-b-3xl px-6 py-10 sm:px-10 sm:py-12 text-center border-2 border-gold-400/70">
+        <!-- Inner Gold Hairline Border -->
+        <div class="absolute inset-2.5 rounded-t-[152px] sm:rounded-t-[182px] rounded-b-2xl border border-gold-400/40 pointer-events-none"></div>
+
+        <!-- Top Crown Ornament -->
+        <div class="flex justify-center mb-3">
+          <svg class="w-16 h-6 text-gold-500" viewBox="0 0 80 28" fill="none">
+            <path d="M40 3 C34 11, 20 14, 6 14 C20 14, 34 17, 40 25 C46 17, 60 14, 74 14 C60 14, 46 11, 40 3 Z" stroke="currentColor" stroke-width="1.2" fill="rgba(191,162,107,0.14)"/>
+            <circle cx="40" cy="14" r="2.5" fill="currentColor"/>
+          </svg>
         </div>
 
-        <section class="article-body">
-            
-            <div class="trilogy-quote-box">
-                "Universitas Nusa Putra memiliki nilai-nilai luhur sekaligus juga merupakan manifesto dalam perjuangannya meraih visi misi. Nilai-nilai itu disebut dengan Trilogi Nusa Putra yang harus dijunjung tinggi dan menjadi bagian dalam kehidupan seluruh insan Nusa Putra." 
-                <br><br>
-                Pelajari lebih lanjut mengenai manifesto nilai luhur ini melalui tautan resmi: 
-                <a href="https://nusaputra.ac.id/tentang/nilai-nilai-luhur/" target="_blank">Trilogi Nusa Putra - Nilai-Nilai Luhur</a>.
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold-600 font-semibold mb-1">
+          Undangan Syukuran Pernikahan
+        </p>
+
+        <h1 class="font-script text-4xl sm:text-5xl gold-shimmer py-1 leading-tight">
+          Pernikahan
+        </h1>
+
+        <!-- Couple Names -->
+        <div class="my-5 sm:my-6">
+          <p class="font-serif italic text-3xl sm:text-4xl font-semibold text-sage-700 tracking-wide">
+            Fauzi
+          </p>
+          <div class="flex items-center justify-center gap-3 my-1">
+            <span class="h-px w-10 bg-gradient-to-r from-transparent to-gold-400"></span>
+            <span class="font-serif italic text-lg text-gold-600">dan</span>
+            <span class="h-px w-10 bg-gradient-to-l from-transparent to-gold-400"></span>
+          </div>
+          <p class="font-serif italic text-3xl sm:text-4xl font-semibold text-sage-700 tracking-wide">
+            Sri Apriani, S.Sos
+          </p>
+        </div>
+
+        <!-- Date Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ivory-100 border border-gold-400/50 text-xs font-medium tracking-widest text-gold-700 uppercase mb-6">
+          <span>Sabtu, 26 Desember 2026</span>
+        </div>
+
+        <!-- Guest Name Box -->
+        <div class="bg-ivory-50/90 border border-gold-400/45 rounded-2xl p-4 mb-6 shadow-sm">
+          <p class="text-[11px] text-charcoal/70 uppercase tracking-widest mb-1">
+            Kepada Yth. Bapak/Ibu/Saudara/i:
+          </p>
+          <p id="cover-guest-name" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+            Bapak/Ibu/Saudara/i
+          </p>
+        </div>
+
+        <!-- Open Invitation Button -->
+        <button
+          id="open-invitation-btn"
+          type="button"
+          class="group relative inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 text-white font-medium text-sm tracking-wider shadow-lg shadow-gold-600/25 hover:shadow-xl hover:brightness-105 transition-all active:scale-95 cursor-pointer"
+        >
+          <svg class="w-4 h-4 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. MAIN INVITATION CONTENT (ARCHED CARD LAYOUT)
+  ====================================================================== -->
+  <main id="main-invitation" class="relative z-10 min-h-screen py-6 px-3 sm:py-12 sm:px-6 flex justify-center">
+    <div class="w-full max-w-[600px] relative">
+
+      <!-- Corner Botanical Decoration: Top-Left -->
+      <div class="absolute -top-4 -left-4 sm:-top-6 sm:-left-7 w-40 sm:w-56 z-20 pointer-events-none botanical-sway">
+        <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+          <!-- Sage Leaves -->
+          <path d="M8 148 C34 126, 72 120, 98 136 C72 152, 34 158, 8 148 Z" fill="#768569"/>
+          <path d="M38 196 C50 164, 78 142, 104 148 C92 174, 66 196, 38 196 Z" fill="#5F6E53"/>
+          <path d="M142 14 C126 44, 128 78, 144 100 C158 76, 160 40, 142 14 Z" fill="#768569"/>
+          <path d="M192 40 C164 54, 146 78, 150 102 C174 94, 194 70, 192 40 Z" fill="#8E9E80"/>
+          <path d="M18 96 Q84 90 136 38" stroke="#94773F" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+          <path d="M16 128 Q68 134 94 178" stroke="#94773F" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          <!-- Main White Rose -->
+          <g transform="translate(76, 72)">
+            <circle cx="0" cy="0" r="38" fill="#F3EDE2"/>
+            <path d="M-30 -10 C-34 -32, -8 -40, 0 -24 C8 -40, 34 -32, 30 -10 C42 2, 28 30, 8 26 C0 40, -26 32, -24 12 C-40 8, -38 -12, -30 -10 Z" fill="#FFFFFF" stroke="#E2D9C3" stroke-width="1.1"/>
+            <path d="M-19 -6 C-21 -21, -4 -25, 0 -14 C4 -25, 21 -21, 19 -6 C26 2, 17 19, 5 16 C0 25, -16 20, -15 8 C-25 5, -23 -8, -19 -6 Z" fill="#FCF9F2" stroke="#D9CEB4" stroke-width="0.9"/>
+            <circle cx="0" cy="0" r="7.5" fill="#E7D5AE"/>
+            <circle cx="-2" cy="-2" r="2.4" fill="#B89758"/>
+            <circle cx="3" cy="1.5" r="2" fill="#B89758"/>
+          </g>
+          <!-- Secondary Blossom Left -->
+          <g transform="translate(28, 114) scale(0.74)">
+            <circle cx="0" cy="0" r="32" fill="#F5EFE4"/>
+            <path d="M-24 -8 C-28 -26, -6 -32, 0 -18 C6 -32, 28 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -20 26, -18 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFFFF" stroke="#E2D9C3" stroke-width="1"/>
+            <circle cx="0" cy="0" r="6" fill="#DFC99B"/>
+          </g>
+          <!-- Secondary Blossom Top -->
+          <g transform="translate(128, 30) scale(0.64)">
+            <circle cx="0" cy="0" r="30" fill="#F5EFE4"/>
+            <path d="M-22 -8 C-26 -24, -6 -30, 0 -16 C6 -30, 26 -24, 22 -8 C32 2, 20 22, 6 18 C0 30, -18 24, -16 10 C-30 6, -28 -10, -22 -8 Z" fill="#FFFFFF" stroke="#E2D9C3" stroke-width="1"/>
+            <circle cx="0" cy="0" r="5.5" fill="#DFC99B"/>
+          </g>
+          <!-- Gold Accents -->
+          <circle cx="112" cy="100" r="3.2" fill="#C8AD76"/>
+          <circle cx="120" cy="108" r="2.2" fill="#9E824D"/>
+          <circle cx="54" cy="154" r="2.8" fill="#C8AD76"/>
+        </svg>
+      </div>
+
+      <!-- Arched Invitation Card Container -->
+      <article class="arch-card rounded-t-[175px] sm:rounded-t-[235px] rounded-b-[32px] px-5 pt-14 pb-12 sm:px-12 sm:pt-20 sm:pb-16 border-[1.5px] border-gold-400/75 overflow-hidden">
+
+        <!-- Inner Decorative Double Gold Arch Line -->
+        <div class="absolute inset-2.5 sm:inset-3.5 rounded-t-[166px] sm:rounded-t-[224px] rounded-b-[24px] border border-gold-400/45 pointer-events-none"></div>
+
+        <!-- Top Apex Diamond Finial -->
+        <div class="flex justify-center mb-2 reveal">
+          <div class="w-3 h-3 rotate-45 bg-gradient-to-br from-gold-300 to-gold-600 shadow-sm"></div>
+        </div>
+
+        <!-- ===============================================================
+             SECTION A: BISMILLAH & ISLAMIC GREETING
+        ================================================================ -->
+        <header class="text-center relative z-10 reveal">
+          <!-- Bismillah Calligraphy -->
+          <p class="font-arabic text-2xl sm:text-3xl text-gold-600 leading-relaxed mb-3 select-none" dir="rtl" lang="ar">
+            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+          </p>
+
+          <h2 class="font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-wide mb-3">
+            Assalamu’alaikum Warahmatullahi Wabarakatuh
+          </h2>
+
+          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
+            Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara
+          </p>
+
+          <!-- Main Event Title: SYUKURAN Pernikahan -->
+          <div class="mt-6 mb-4">
+            <p class="font-serif text-lg sm:text-2xl tracking-[0.28em] text-gold-600 font-semibold uppercase">
+              SYUKURAN
+            </p>
+            <h1 class="font-script text-5xl sm:text-6xl gold-shimmer -mt-1 sm:-mt-2 py-1 leading-tight">
+              Pernikahan
+            </h1>
+            <!-- Ornamental Gold Divider -->
+            <div class="flex items-center justify-center gap-2 mt-1">
+              <span class="h-[1px] w-14 bg-gradient-to-r from-transparent via-gold-400 to-gold-500"></span>
+              <svg class="w-5 h-3 text-gold-500" viewBox="0 0 24 12" fill="currentColor">
+                <path d="M12 0L15 6L12 12L9 6L12 0Z"/>
+                <circle cx="4" cy="6" r="1.5"/>
+                <circle cx="20" cy="6" r="1.5"/>
+              </svg>
+              <span class="h-[1px] w-14 bg-gradient-to-l from-transparent via-gold-400 to-gold-500"></span>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto">
+            Sebagai ungkapan rasa syukur serta memohon doa restu atas niat baik kami untuk melangsungkan pernikahan, mohon doa restu agar seluruh rangkaian diberikan kelancaran dan keberkahan.
+          </p>
+        </header>
+
+        <!-- ===============================================================
+             SECTION B: COUPLE NAMES (FAUZI & SRI APRIANI, S.SOS)
+        ================================================================ -->
+        <section class="my-8 sm:my-10 text-center relative z-10 reveal" aria-label="Mempelai">
+          <div class="py-4 px-3 rounded-2xl bg-gradient-to-b from-transparent via-ivory-100/70 to-transparent">
+            <h2 class="font-serif italic text-4xl sm:text-5xl font-semibold text-sage-700 tracking-wide">
+              Fauzi
+            </h2>
+
+            <!-- Decorative "dan" with botanical sprigs -->
+            <div class="flex items-center justify-center gap-3 my-2">
+              <svg class="w-10 h-4 text-gold-400" viewBox="0 0 48 16" fill="none">
+                <path d="M46 8H4M14 8C10 4 6 3 2 4M22 8C18 4 14 3 10 4M14 8C10 12 6 13 2 12M22 8C18 12 14 13 10 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+              <span class="font-serif italic text-xl sm:text-2xl text-gold-600 font-medium">
+                dan
+              </span>
+              <svg class="w-10 h-4 text-gold-400 rotate-180" viewBox="0 0 48 16" fill="none">
+                <path d="M46 8H4M14 8C10 4 6 3 2 4M22 8C18 4 14 3 10 4M14 8C10 12 6 13 2 12M22 8C18 12 14 13 10 12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
             </div>
 
-            <h2>Latar Belakang Kegiatan</h2>
-            <p>
-                Sebagai bagian dari Civitas Akademika Universitas Nusa Putra, setiap mahasiswa dibekali dengan pemahaman mendalam mengenai nilai-nilai luhur yang terkandung dalam Trilogi Nusa Putra. Salah satu pilar penting yang senantiasa menjadi kompas moral kami dalam bermasyarakat adalah Amor Concervis, yaitu semangat cinta kasih terhadap sesama manusia. Pemilihan aktivitas sosialisasi bahaya game online ini didasari oleh keprihatinan mendalam yang saya rasakan ketika mengamati lingkungan sekitar rumah, khususnya perilaku anak-anak usia sekolah dasar. Di era digital saat ini, gadget telah bertransformasi menjadi teman bermain utama bagi mereka, menggeser permainan tradisional yang sarat akan interaksi fisik dan nilai sosial. Semakin hari, intensitas mereka dalam menatap layar gawai guna bermain game daring kian tidak terkendali, sehingga memicu berbagai perubahan perilaku yang cenderung negatif.
-            </p>
-            <p>
-                Saya menyaksikan sendiri bagaimana adik-adip di lingkungan tempat tinggal saya mulai menunjukkan gejala ketergantungan digital, seperti emosi yang meledak-ledak saat diminta berhenti bermain, berkurangnya kepekaan sosial terhadap lingkungan sekitar, hingga penurunan konsentrasi dalam belajar. Fenomena ini tentu tidak boleh dibiarkan begitu saja karena dapat merusak masa depan generasi penerus bangsa. Berangkat dari rasa kepedulian yang tulus dan panggilan jiwa untuk mengimplementasikan esensi dari Amor Concervis, saya memutuskan untuk menginisiasi sebuah kegiatan nyata yang edukatif. Fokus utamanya adalah merangkul anak-anak tersebut secara langsung guna membuka cakrawala berpikir mereka mengenai batasan dan bahaya tersembunyi di balik kecanduan dunia virtual.
-            </p>
+            <h2 class="font-serif italic text-4xl sm:text-5xl font-semibold text-sage-700 tracking-wide">
+              Sri Apriani, S.Sos
+            </h2>
+          </div>
 
-            <div class="documentation-container">
-                <img src="sosialisasi.jpg" alt="Dokumentasi Kegiatan Sosialisasi Bahaya Game Online" class="documentation-image">
-                <div class="image-caption">Gambar 1: Dokumentasi kolaborasi aktif bersama rekan sekelas saat mengedukasi anak-anak mengenai manajemen gawai yang sehat.</div>
-            </div>
-
-            <h2>Proses Pelaksanaan Kegiatan</h2>
-            <p>
-                Kegiatan sosialisasi ini tidak saya lakukan sendirian, melainkan dirancang dan dieksekusi secara kolektif bersama rekan-rekan mahasiswa satu kelas. Menyadari bahwa pendekatan kelompok akan memberikan dampak dan jangkauan yang lebih luas, kami membagi peran di dalam kelas dengan sangat terstruktur. Ada tim yang bertugas menyusun modul materi edukasi agar ringan dan mudah dipahami, tim yang menyiapkan visualisasi atau alat peraga kreatif, serta rekan-rekan yang bertugas sebagai fasilitator lapangan untuk mendampingi interaksi dengan anak-anak secara langsung. Kolaborasi kelas ini menjadi bukti nyata bagaimana semangat kebersamaan akademis dapat disalurkan menjadi gerakan sosial yang terorganisir.
-            </p>
-            <p>
-                Saat terjun ke lapangan bersama-sama, kami mendatangi area berkumpulnya anak-anak di lingkungan sekolah dengan penuh antusias. Kehadiran kami secara berkelompok sempat memicu rasa penasaran sekaligus canggung dari anak-anak tersebut, namun dinamika kelompok kami yang ceria dan persuasif berhasil mencairkan suasana dengan cepat. Secara bergantian, kami memaparkan materi dampak buruk kecanduan game online tanpa kesan menggurui. Kami membaginya ke dalam tiga sudut pandang utama: kesehatan fisik seperti kelelahan mata akibat radiasi layar, kesehatan mental terkait kecanduan dopamin buatan yang memicu sifat agresif, serta penurunan kepekaan sosial dalam hubungan keluarga dan pertemanan nyata. 
-            </p>
-            <div class="documentation-container">
-                <img src="kuis.JPG" alt="Dokumentasi Kegiatan Sosialisasi Bahaya Game Online" class="documentation-image">
-                <div class="image-caption">Gambar 2: Dokumentasi sesi kuis.</div>
-            </div>
-            <p>
-                Sesi kuis interaktif berhadiah kecil yang kami kelola bersama menjadi puncak acara yang paling dinamis. Melalui diskusi dua arah ini, anak-anak secara jujur merefleksikan kebiasaan harian mereka yang sering melalaikan tugas sekolah demi mengejar peringkat permainan virtual. Di akhir sesi, kami bersama-sama menuntun mereka untuk menyepakati batasan waktu bermain gadget yang sehat serta berkomitmen untuk kembali menghidupkan interaksi di dunia nyata.
-            </p>
-
-            <h2>Refleksi Emosi dan Pelajaran Berharga</h2>
-            
-            <div class="documentation-container">
-                <img src="refleksi.jpg" alt="Dokumentasi Refleksi Kegiatan" class="documentation-image">
-                <div class="image-caption">Gambar 3: Foto bersama seluruh tim kelas sosialisasi di akhir kegiatan.</div>
-            </div>
-
-            <p>
-                Melalui pengalaman langsung di lapangan ini, ada banyak sekali gelombang emosi serta pelajaran hidup yang sangat berharga yang berhasil saya petik. Pada awalnya, ada rasa kekhawatiran apakah pesan yang saya bawa dapat diterima dengan baik oleh anak-anak atau justru diabaikan. Namun, ketika melihat binar mata mereka yang penuh rasa ingin tahu serta senyum tulus yang terkembang di akhir sesi, rasa lelah dan cemas tersebut seketika sirna, berganti menjadi sebuah kepuasan batin yang luar biasa mendalam. Saya menyadari bahwa kepedulian sosial tidak melulu membutuhkan pergerakan dalam skala masif atau pendanaan yang besar.
-            </p>
-            <div class="documentation-container">
-                <img src="foto.jpg" alt="Dokumentasi Kegiatan Sosialisasi Bahaya Game Online" class="documentation-image">
-                <div class="image-caption">Gambar 4: Dokumentasi kegiatan.</div>
-            </div>
-            <p>
-                Pengalaman ini mengajarkan saya esensi sejati dari menjadi seorang 'Genusian' yang adaptif dan berdampak. Berbagi ilmu yang kita miliki, menyisihkan waktu untuk mendengar keluh kesah mereka, serta memberikan pelukan edukasi yang tulus adalah bentuk nyata dari rasa cinta kasih sesama. Kegiatan ini menyadarkan saya bahwa tantangan zaman digital tidak bisa dihadapi hanya dengan kecaman, melainkan dengan rangkulan penuh kasih dan bimbingan yang konsisten dari kita selaku generasi yang lebih dewasa.
-            </p>
-            <p>
-                Sebagai kesimpulan, implementasi nilai-nilai kenusaputraan ini membuktikan bahwa hal-hal kecil yang dilakukan secara tulus mampu membawa dampak positif yang nyata. Semoga semangat menyebarkan rasa kasih ini terus melekat dalam identitas kita sebagai bagian dari Civitas Akademika Universitas Nusa Putra.
-            </p>
-
+          <!-- Heart Divider -->
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="h-[1px] w-16 bg-gradient-to-r from-transparent to-gold-400"></span>
+            <svg class="w-4 h-4 text-gold-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="h-[1px] w-16 bg-gradient-to-l from-transparent to-gold-400"></span>
+          </div>
         </section>
-    </main>
 
+        <!-- ===============================================================
+             SECTION C: SAVE THE DATE, COUNTDOWN & EVENT DETAILS
+        ================================================================ -->
+        <section class="my-8 relative z-10 reveal" aria-label="Waktu dan Tempat Acara">
+          <!-- Save The Date Header -->
+          <div class="flex items-center justify-center gap-3 mb-6">
+            <svg class="w-9 h-4 text-gold-500" viewBox="0 0 40 16" fill="none">
+              <path d="M38 8H2M10 8L4 3M18 8L12 3M10 8L4 13M18 8L12 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <h3 class="font-serif text-base sm:text-lg font-semibold tracking-[0.26em] text-gold-600 uppercase">
+              SAVE THE DATE
+            </h3>
+            <svg class="w-9 h-4 text-gold-500 rotate-180" viewBox="0 0 40 16" fill="none">
+              <path d="M38 8H2M10 8L4 3M18 8L12 3M10 8L4 13M18 8L12 13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <!-- Live Countdown Timer -->
+          <div class="mb-7">
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-sm mx-auto">
+              <div class="bg-ivory-50/90 border border-gold-400/50 rounded-2xl py-2.5 px-1 text-center shadow-sm">
+                <span id="cd-days" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
+                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Hari</span>
+              </div>
+              <div class="bg-ivory-50/90 border border-gold-400/50 rounded-2xl py-2.5 px-1 text-center shadow-sm">
+                <span id="cd-hours" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
+                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Jam</span>
+              </div>
+              <div class="bg-ivory-50/90 border border-gold-400/50 rounded-2xl py-2.5 px-1 text-center shadow-sm">
+                <span id="cd-minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
+                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Menit</span>
+              </div>
+              <div class="bg-ivory-50/90 border border-gold-400/50 rounded-2xl py-2.5 px-1 text-center shadow-sm">
+                <span id="cd-seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-600">00</span>
+                <span class="text-[10px] uppercase tracking-widest text-charcoal/70 font-medium">Detik</span>
+              </div>
+            </div>
+            <p id="cd-status" class="text-center text-[11px] text-sage-600 font-medium mt-2 tracking-wide"></p>
+          </div>
+
+          <!-- Three-Column Event Details Grid (Matching Reference Image) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 items-stretch bg-ivory-50/75 border border-gold-400/40 rounded-2xl p-4 sm:py-5 sm:px-2 shadow-sm">
+
+            <!-- Column 1: HARI -->
+            <div class="flex flex-col items-center text-center px-2 sm:border-r sm:border-gold-400/40">
+              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100/80 flex items-center justify-center text-gold-600 mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
+                HARI
+              </span>
+              <p class="text-xs sm:text-[13px] font-bold text-charcoal leading-snug">
+                SABTU<br/>26 DESEMBER 2026
+              </p>
+            </div>
+
+            <!-- Column 2: WAKTU -->
+            <div class="flex flex-col items-center text-center px-2 pt-3 sm:pt-0 border-t sm:border-t-0 sm:border-r border-gold-400/40">
+              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100/80 flex items-center justify-center text-gold-600 mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 14"/>
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
+                WAKTU
+              </span>
+              <p class="text-xs sm:text-[13px] font-bold text-charcoal leading-snug">
+                13.00 WIB<br/>– SELESAI
+              </p>
+            </div>
+
+            <!-- Column 3: TEMPAT -->
+            <div class="flex flex-col items-center text-center px-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-gold-400/40">
+              <div class="w-11 h-11 rounded-full border border-gold-500/70 bg-ivory-100/80 flex items-center justify-center text-gold-600 mb-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-1">
+                TEMPAT
+              </span>
+              <p class="text-xs sm:text-[13px] font-semibold text-charcoal leading-snug">
+                Rumah Mempelai<br/>Perempuan
+              </p>
+            </div>
+          </div>
+
+          <!-- Full Address Block -->
+          <div class="mt-6 text-center px-2">
+            <div class="inline-flex items-start justify-center gap-2 max-w-sm mx-auto">
+              <svg class="w-5 h-5 text-gold-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+              </svg>
+              <address class="not-italic text-xs sm:text-sm font-medium text-charcoal leading-relaxed text-left sm:text-center">
+                Kp Pareang RT 01 RW 08<br/>
+                Desa Cijengkol<br/>
+                Kecamatan Caringin<br/>
+                Kabupaten Sukabumi
+              </address>
+            </div>
+
+            <!-- Action Buttons: Google Maps & Add to Calendar -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Kp+Pareang+Desa+Cijengkol+Kecamatan+Caringin+Kabupaten+Sukabumi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gold-600 text-white text-xs font-medium tracking-wide shadow-sm hover:bg-gold-700 transition-all active:scale-95"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Buka Google Maps</span>
+              </a>
+
+              <button
+                id="save-calendar-btn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ivory-50 border border-gold-500/70 text-gold-700 text-xs font-medium tracking-wide hover:bg-ivory-100 transition-all active:scale-95 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                  <path d="M12 14v4M10 16h4"/>
+                </svg>
+                <span>Simpan ke Kalender</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ornamental Flourish Divider -->
+        <div class="flex items-center justify-center my-7 reveal" aria-hidden="true">
+          <svg class="w-44 h-6 text-gold-500" viewBox="0 0 180 24" fill="none">
+            <path d="M10 12H68M112 12H170" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M90 4C84 4 80 8 80 12C80 16 84 20 90 20C96 20 100 16 100 12C100 8 96 4 90 4Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="90" cy="12" r="2.5" fill="currentColor"/>
+            <path d="M74 12C70 8 65 8 62 12C65 16 70 16 74 12Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M106 12C110 8 115 8 118 12C115 16 110 16 106 12Z" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- ===============================================================
+             SECTION D: CLOSING PRAYER & FAMILY SIGNATURE
+        ================================================================ -->
+        <section class="text-center relative z-10 reveal" aria-label="Penutup Undangan">
+          <p class="text-xs sm:text-sm text-charcoal/85 leading-relaxed max-w-md mx-auto mb-4">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk berbagi kebahagiaan serta memberikan doa dan restu kepada kami.
+          </p>
+
+          <p class="text-xs sm:text-sm text-charcoal/90 font-medium mb-4 inline-flex items-center justify-center gap-1.5 flex-wrap">
+            <span>Atas kehadiran dan doa restunya, kami ucapkan terima kasih.</span>
+            <svg class="w-3.5 h-3.5 text-gold-500 inline" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </p>
+
+          <h3 class="font-serif text-base sm:text-lg font-semibold text-charcoal tracking-wide mb-3">
+            Wassalamu’alaikum Warahmatullahi Wabarakatuh
+          </h3>
+
+          <!-- Botanical Leaf Sprig Divider -->
+          <div class="flex justify-center my-3" aria-hidden="true">
+            <svg class="w-28 h-5 text-gold-500" viewBox="0 0 120 20" fill="none">
+              <path d="M15 10H105" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+              <path d="M35 10C32 5 26 4 22 6C25 9 30 10 35 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M52 10C49 5 43 4 39 6C42 9 47 10 52 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M69 10C66 5 60 4 56 6C59 9 64 10 69 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M86 10C83 5 77 4 73 6C76 9 81 10 86 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M42 10C39 15 33 16 29 14C32 11 37 10 42 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M59 10C56 15 50 16 46 14C49 11 54 10 59 10Z" fill="currentColor" opacity="0.7"/>
+              <path d="M76 10C73 15 67 16 63 14C66 11 71 10 76 10Z" fill="currentColor" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <p class="text-xs text-charcoal/80 mb-1">Hormat kami,</p>
+          <p class="font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-wide">
+            Keluarga Besar Mempelai Perempuan
+          </p>
+        </section>
+
+        <!-- ===============================================================
+             SECTION E: INTERACTIVE GUESTBOOK & RSVP ("UCAPAN & DOA RESTU")
+        ================================================================ -->
+        <section class="mt-10 pt-8 border-t border-gold-400/40 relative z-10 reveal" aria-label="Ucapan dan Doa Restu">
+          <div class="text-center mb-5">
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gold-600 font-semibold">
+              Konfirmasi Kehadiran & Doa
+            </p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-sage-700 mt-0.5">
+              Ucapan & Doa Restu
+            </h3>
+          </div>
+
+          <!-- RSVP & Wish Form -->
+          <form id="rsvp-form" class="bg-ivory-50/90 border border-gold-400/45 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+            <div>
+              <label for="guest-name-input" class="block text-xs font-medium text-charcoal/85 mb-1">
+                Nama Lengkap
+              </label>
+              <input
+                id="guest-name-input"
+                type="text"
+                required
+                placeholder="Masukkan nama Anda..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 transition"
+              />
+            </div>
+
+            <div>
+              <label for="attendance-select" class="block text-xs font-medium text-charcoal/85 mb-1">
+                Konfirmasi Kehadiran
+              </label>
+              <select
+                id="attendance-select"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 transition"
+              >
+                <option value="Hadir">InsyaAllah Hadir</option>
+                <option value="Masih Ragu">Masih Ragu</option>
+                <option value="Berhalangan">Maaf, Berhalangan Hadir</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="wish-message-input" class="block text-xs font-medium text-charcoal/85 mb-1">
+                Ucapan & Doa untuk Mempelai
+              </label>
+              <textarea
+                id="wish-message-input"
+                rows="3"
+                required
+                placeholder="Tuliskan doa restu untuk Fauzi & Sri Apriani..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gold-400/50 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:border-gold-600 focus:ring-2 focus:ring-gold-400/20 transition resize-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-sage-600 to-sage-500 text-white text-xs sm:text-sm font-medium tracking-wider shadow-md hover:brightness-105 transition-all active:scale-[0.99] cursor-pointer"
+            >
+              Kirim Ucapan & Doa
+            </button>
+          </form>
+
+          <!-- Wishes Counter & Scrollable Feed -->
+          <div class="mt-5">
+            <div class="flex items-center justify-between text-xs text-charcoal/75 mb-2.5 px-1">
+              <span class="font-medium">Doa Restu dari Tamu Undangan</span>
+              <span id="wishes-count" class="px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-700 font-semibold">
+                3 Ucapan
+              </span>
+            </div>
+
+            <div id="wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto wishes-scroll pr-1">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom-Right Botanical Corner Decoration Inside/Overlapping Card -->
+        <div class="mt-8 flex justify-center opacity-75">
+          <p class="text-[11px] font-serif italic text-gold-700">
+            Fauzi &amp; Sri Apriani, S.Sos • 26.12.2026
+          </p>
+        </div>
+      </article>
+
+      <!-- Corner Botanical Decoration: Bottom-Right -->
+      <div class="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-7 w-40 sm:w-56 z-20 pointer-events-none botanical-sway-br rotate-180">
+        <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+          <path d="M8 148 C34 126, 72 120, 98 136 C72 152, 34 158, 8 148 Z" fill="#768569"/>
+          <path d="M38 196 C50 164, 78 142, 104 148 C92 174, 66 196, 38 196 Z" fill="#5F6E53"/>
+          <path d="M142 14 C126 44, 128 78, 144 100 C158 76, 160 40, 142 14 Z" fill="#768569"/>
+          <path d="M192 40 C164 54, 146 78, 150 102 C174 94, 194 70, 192 40 Z" fill="#8E9E80"/>
+          <g transform="translate(76, 72)">
+            <circle cx="0" cy="0" r="38" fill="#F3EDE2"/>
+            <path d="M-30 -10 C-34 -32, -8 -40, 0 -24 C8 -40, 34 -32, 30 -10 C42 2, 28 30, 8 26 C0 40, -26 32, -24 12 C-40 8, -38 -12, -30 -10 Z" fill="#FFFFFF" stroke="#E2D9C3" stroke-width="1.1"/>
+            <path d="M-19 -6 C-21 -21, -4 -25, 0 -14 C4 -25, 21 -21, 19 -6 C26 2, 17 19, 5 16 C0 25, -16 20, -15 8 C-25 5, -23 -8, -19 -6 Z" fill="#FCF9F2" stroke="#D9CEB4" stroke-width="0.9"/>
+            <circle cx="0" cy="0" r="7.5" fill="#E7D5AE"/>
+            <circle cx="-2" cy="-2" r="2.4" fill="#B89758"/>
+          </g>
+          <g transform="translate(28, 114) scale(0.74)">
+            <circle cx="0" cy="0" r="32" fill="#F5EFE4"/>
+            <path d="M-24 -8 C-28 -26, -6 -32, 0 -18 C6 -32, 28 -26, 24 -8 C34 2, 22 24, 6 20 C0 32, -20 26, -18 10 C-32 6, -30 -10, -24 -8 Z" fill="#FFFFFF" stroke="#E2D9C3" stroke-width="1"/>
+            <circle cx="0" cy="0" r="6" fill="#DFC99B"/>
+          </g>
+          <circle cx="112" cy="100" r="3.2" fill="#C8AD76"/>
+        </svg>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERACTIVITY, COUNTDOWN, AUDIO, CALENDAR & GUESTBOOK
+  ====================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Parse Guest Name from URL parameter (?to=Nama+Tamu)
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestParam = urlParams.get('to');
+        if (guestParam && guestParam.trim().length > 0) {
+          const cleanName = guestParam.trim();
+          document.getElementById('cover-guest-name').textContent = cleanName;
+          document.getElementById('guest-name-input').value = cleanName;
+        }
+      } catch (err) {
+        console.warn('URL param parse skipped:', err);
+      }
+
+      // 2. Toast Notification Helper
+      let toastTimeout;
+      function showToast(message) {
+        const box = document.getElementById('toast-box');
+        const msg = document.getElementById('toast-message');
+        msg.textContent = message;
+        box.classList.remove('opacity-0', '-translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', '-translate-y-3');
+        }, 3200);
+      }
+
+      // 3. Ambient Synthesized Harp/Chime Music using Web Audio API
+      let audioCtx = null;
+      let isPlaying = false;
+      let melodyInterval = null;
+      let noteIndex = 0;
+
+      // Gentle pentatonic/major arpeggio frequencies (in Hz)
+      const melodyNotes = [
+        261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+        293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 349.23
+      ];
+
+      function playGentleNote(freq) {
+        if (!audioCtx || !isPlaying) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 2.5);
+        } catch (e) {
+          console.warn('Audio note error:', e);
+        }
+      }
+
+      function updateMusicIcons() {
+        const iconOn = document.getElementById('icon-music-on');
+        const iconOff = document.getElementById('icon-music-off');
+        if (isPlaying) {
+          iconOn.classList.remove('hidden');
+          iconOff.classList.add('hidden');
+        } else {
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+        }
+      }
+
+      function startMusic() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          if (isPlaying) return;
+          isPlaying = true;
+          updateMusicIcons();
+
+          playGentleNote(melodyNotes[noteIndex % melodyNotes.length]);
+          noteIndex++;
+
+          melodyInterval = setInterval(() => {
+            if (!isPlaying) return;
+            playGentleNote(melodyNotes[noteIndex % melodyNotes.length]);
+            noteIndex++;
+          }, 950);
+        } catch (err) {
+          console.warn('Web Audio not available:', err);
+        }
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        clearInterval(melodyInterval);
+        updateMusicIcons();
+      }
+
+      document.getElementById('music-toggle-btn').addEventListener('click', () => {
+        if (isPlaying) {
+          stopMusic();
+          showToast('Musik latar dijeda');
+        } else {
+          startMusic();
+          showToast('Musik latar diputar');
+        }
+      });
+
+      // 4. Open Invitation Cover Action
+      const coverScreen = document.getElementById('cover-screen');
+      const openBtn = document.getElementById('open-invitation-btn');
+      const floatingControls = document.getElementById('floating-controls');
+
+      openBtn.addEventListener('click', () => {
+        coverScreen.classList.add('opened');
+        floatingControls.classList.remove('opacity-0', 'pointer-events-none');
+        floatingControls.classList.add('opacity-100');
+        startMusic();
+        triggerScrollReveal();
+      });
+
+      // 5. Floating White Rose Petals Generator
+      const petalsContainer = document.getElementById('petals-container');
+      const petalCount = 14;
+      for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        const leftPct = Math.random() * 100;
+        const durationSec = 11 + Math.random() * 10;
+        const delaySec = Math.random() * 10;
+        const sizePx = 14 + Math.random() * 12;
+
+        petal.style.left = `${leftPct}vw`;
+        petal.style.animationDuration = `${durationSec}s`;
+        petal.style.animationDelay = `-${delaySec}s`;
+        petal.style.width = `${sizePx}px`;
+        petal.style.height = `${sizePx}px`;
+
+        petal.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" class="w-full h-full">
+            <path d="M12 2C7 6 4 12 7 18C9 21 15 21 17 18C20 12 17 6 12 2Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#E5DEC9" stroke-width="0.7"/>
+          </svg>
+        `;
+        petalsContainer.appendChild(petal);
+      }
+
+      // 6. Live Countdown Timer to Saturday, December 26, 2026 at 13:00 WIB (UTC+7)
+      const targetDate = new Date('2026-12-26T13:00:00+07:00').getTime();
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        const daysEl = document.getElementById('cd-days');
+        const hoursEl = document.getElementById('cd-hours');
+        const minsEl = document.getElementById('cd-minutes');
+        const secsEl = document.getElementById('cd-seconds');
+        const statusEl = document.getElementById('cd-status');
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minsEl.textContent = '00';
+          secsEl.textContent = '00';
+          statusEl.textContent = 'Alhamdulillah, acara syukuran sedang berlangsung / telah terlaksana.';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minsEl.textContent = String(minutes).padStart(2, '0');
+        secsEl.textContent = String(seconds).padStart(2, '0');
+        statusEl.textContent = 'Menuju Hari Bahagia • Sabtu, 26 Desember 2026';
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 7. Save to Calendar (.ics file download)
+      document.getElementById('save-calendar-btn').addEventListener('click', () => {
+        try {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Syukuran Pernikahan//Fauzi & Sri Apriani//ID',
+            'BEGIN:VEVENT',
+            'UID:syukuran-fauzi-sri-20261226@undangan.id',
+            'DTSTAMP:20261216T120000Z',
+            'DTSTART:20261226T060000Z',
+            'DTEND:20261226T100000Z',
+            'SUMMARY:Syukuran Pernikahan Fauzi & Sri Apriani, S.Sos',
+            'DESCRIPTION:Syukuran Pernikahan Fauzi dan Sri Apriani, S.Sos. Bertempat di Rumah Mempelai Perempuan.',
+            'LOCATION:Kp Pareang RT 01 RW 08, Desa Cijengkol, Kecamatan Caringin, Kabupaten Sukabumi',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'Syukuran-Pernikahan-Fauzi-Sri-Apriani.ics');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast('Jadwal acara berhasil diunduh ke kalender');
+        } catch (err) {
+          console.error('Calendar download error:', err);
+          showToast('Gagal mengunduh file kalender');
+        }
+      });
+
+      // 8. Interactive Guestbook & RSVP Feed
+      const storageKey = 'syukuran_fauzi_sri_wishes_v1';
+      const defaultWishes = [
+        {
+          name: 'Keluarga H. Ahmad & Hj. Siti',
+          status: 'Hadir',
+          message: 'Barakallahu lakuma wa baraka ‘alaikuma wa jama’a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah untuk Fauzi & Teh Sri Apriani.',
+          time: 'Baru saja'
+        },
+        {
+          name: 'Rina Marlina, S.Sos',
+          status: 'Hadir',
+          message: 'Selamat menempuh hidup baru sahabatku Sri & Fauzi! Semoga dilancarkan segala rangkaian acaranya dan selalu diberkahi Allah SWT.',
+          time: '1 jam lalu'
+        },
+        {
+          name: 'Deden Kurniawan',
+          status: 'Hadir',
+          message: 'Selamat berbahagia Kang Fauzi dan Teh Sri. InsyaAllah siap hadir ke Caringin untuk memberikan doa restu.',
+          time: '3 jam lalu'
+        }
+      ];
+
+      function loadWishes() {
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {
+          console.warn('LocalStorage read failed:', e);
+        }
+        return defaultWishes;
+      }
+
+      function saveWishes(list) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(list));
+        } catch (e) {
+          console.warn('LocalStorage write failed:', e);
+        }
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderWishes() {
+        const wishes = loadWishes();
+        const listEl = document.getElementById('wishes-list');
+        const countEl = document.getElementById('wishes-count');
+        countEl.textContent = `${wishes.length} Ucapan`;
+
+        listEl.innerHTML = wishes.map((item) => {
+          let badgeClass = 'bg-sage-500/15 text-sage-700 border-sage-500/30';
+          if (item.status === 'Berhalangan') {
+            badgeClass = 'bg-amber-500/15 text-amber-800 border-amber-500/30';
+          } else if (item.status === 'Masih Ragu') {
+            badgeClass = 'bg-gold-400/20 text-gold-700 border-gold-400/40';
+          }
+
+          return `
+            <div class="bg-white/90 border border-gold-400/35 rounded-xl p-3.5 shadow-xs">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h4 class="font-semibold text-xs sm:text-sm text-charcoal truncate">
+                  ${escapeHtml(item.name)}
+                </h4>
+                <span class="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full border ${badgeClass}">
+                  ${escapeHtml(item.status)}
+                </span>
+              </div>
+              <p class="text-xs text-charcoal/85 leading-relaxed">
+                ${escapeHtml(item.message)}
+              </p>
+              <span class="block text-[10px] text-charcoal/45 mt-1.5">
+                ${escapeHtml(item.time)}
+              </span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderWishes();
+
+      document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('guest-name-input');
+        const statusSelect = document.getElementById('attendance-select');
+        const msgInput = document.getElementById('wish-message-input');
+
+        const name = nameInput.value.trim();
+        const status = statusSelect.value;
+        const message = msgInput.value.trim();
+
+        if (!name || !message) {
+          showToast('Mohon lengkapi nama dan ucapan Anda');
+          return;
+        }
+
+        const wishes = loadWishes();
+        wishes.unshift({
+          name,
+          status,
+          message,
+          time: 'Baru saja'
+        });
+
+        saveWishes(wishes);
+        renderWishes();
+
+        msgInput.value = '';
+        showToast('Terima kasih! Ucapan & doa restu telah terkirim');
+      });
+
+      // 9. Scroll Reveal Observer
+      function triggerScrollReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        reveals.forEach((el) => observer.observe(el));
+      }
+
+      triggerScrollReveal();
+    });
+  </script>
 </body>
 </html>
